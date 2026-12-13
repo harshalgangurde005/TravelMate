@@ -1,4 +1,8 @@
 
+from fastapi import HTTPException
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+from app.database import engine
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -41,3 +45,28 @@ def health_check():
         "status": "healthy",
         "message": "Backend server is working"
     }
+
+
+@app.get("/health/database")
+def database_health():
+
+    try:
+
+        with engine.connect() as connection:
+
+            result = connection.execute(
+                text("SELECT current_database()")
+            ).scalar()
+
+        return {
+            "status": "healthy",
+            "database": result,
+            "message": "PostgreSQL connection successful"
+        }
+
+    except SQLAlchemyError:
+
+        raise HTTPException(
+            status_code=503,
+            detail="Database connection failed"
+        )
