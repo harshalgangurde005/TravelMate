@@ -1,0 +1,37 @@
+
+# Environment variables and secret credentials
+.env
+.env.*
+!.env.example
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+travelmate_env/
+
+# Testing cache
+.pytest_cache/
+
+# Local database files
+*.db
+*.sqlite3
+
+# Log files
+*.log
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
