@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     CHAT_HISTORY_TTL: int = 86400
     CHAT_MAX_MESSAGES: int = 20
 
+    # AI Agent State Configuration
+    AGENT_STATE_TTL: int = 86400
+
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",
