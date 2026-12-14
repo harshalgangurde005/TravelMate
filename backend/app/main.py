@@ -1,5 +1,3 @@
-
-
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -7,6 +5,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.database import engine
+from app.redis_client import check_redis_connection
 
 from app.routes import (
     auth,
@@ -17,54 +16,33 @@ from app.routes import (
     itinerary
 )
 
-
-# Create FastAPI application
 app = FastAPI(
     title="TravelMate AI",
     description="AI Travel Planning and Booking Assistant",
     version="1.0.0"
 )
 
-
-# ==================================================
-# REGISTER API ROUTERS
-# ==================================================
-
+# Register API Routers
 app.include_router(auth.router)
-
 app.include_router(users.router)
-
 app.include_router(destinations.router)
-
 app.include_router(places.router)
-
 app.include_router(trips.router)
-
 app.include_router(itinerary.router)
 
-
-# ==================================================
-# CORS CONFIGURATION
-# ==================================================
-
+# CORS Configuration
 app.add_middleware(
     CORSMiddleware,
-
     allow_origins=[
         "http://localhost:5500",
         "http://127.0.0.1:5500"
     ],
-
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
 )
 
-
-# ==================================================
-# HOME API
-# ==================================================
-
+# Home API
 @app.get("/")
 def home():
 
@@ -74,11 +52,7 @@ def home():
         "status": "Running"
     }
 
-
-# ==================================================
-# BACKEND HEALTH API
-# ==================================================
-
+# Backend Health API
 @app.get("/health")
 def health_check():
 
@@ -87,16 +61,11 @@ def health_check():
         "message": "Backend server is working"
     }
 
-
-# ==================================================
-# DATABASE HEALTH API
-# ==================================================
-
+# PostgreSQL Health API
 @app.get("/health/database")
 def database_health():
 
     try:
-
         with engine.connect() as connection:
 
             result = connection.execute(
@@ -115,3 +84,20 @@ def database_health():
             status_code=503,
             detail="Database connection failed"
         )
+
+# Redis Health API
+@app.get("/health/redis")
+def redis_health():
+
+    if check_redis_connection():
+
+        return {
+            "status": "healthy",
+            "service": "Redis Cloud",
+            "message": "Redis connection successful"
+        }
+
+    raise HTTPException(
+        status_code=503,
+        detail="Redis connection failed"
+    )
