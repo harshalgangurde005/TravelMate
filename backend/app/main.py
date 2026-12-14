@@ -1,39 +1,73 @@
 
-from fastapi import HTTPException
-from sqlalchemy import text
-from sqlalchemy.exc import SQLAlchemyError
-from app.database import engine
-from fastapi import FastAPI
-from app.routes import auth, users
+
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
-# Initialize FastAPI application
+from app.database import engine
+
+from app.routes import (
+    auth,
+    users,
+    destinations,
+    places,
+    trips,
+    itinerary
+)
+
+
+# Create FastAPI application
 app = FastAPI(
     title="TravelMate AI",
     description="AI Travel Planning and Booking Assistant",
     version="1.0.0"
 )
-# Register API routers
+
+
+# ==================================================
+# REGISTER API ROUTERS
+# ==================================================
+
 app.include_router(auth.router)
+
 app.include_router(users.router)
 
-# Configure CORS for local frontend development
+app.include_router(destinations.router)
+
+app.include_router(places.router)
+
+app.include_router(trips.router)
+
+app.include_router(itinerary.router)
+
+
+# ==================================================
+# CORS CONFIGURATION
+# ==================================================
+
 app.add_middleware(
     CORSMiddleware,
+
     allow_origins=[
         "http://localhost:5500",
         "http://127.0.0.1:5500"
     ],
+
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
 )
 
 
-# Home API
+# ==================================================
+# HOME API
+# ==================================================
+
 @app.get("/")
 def home():
+
     return {
         "project": "TravelMate AI",
         "message": "Welcome to TravelMate AI",
@@ -41,14 +75,22 @@ def home():
     }
 
 
-# Health check API
+# ==================================================
+# BACKEND HEALTH API
+# ==================================================
+
 @app.get("/health")
 def health_check():
+
     return {
         "status": "healthy",
         "message": "Backend server is working"
     }
 
+
+# ==================================================
+# DATABASE HEALTH API
+# ==================================================
 
 @app.get("/health/database")
 def database_health():
