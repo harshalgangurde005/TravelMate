@@ -11,3 +11,5 @@ httpx
 email-validator
 python-multipart
 pytest
+pwdlib[argon2]
+PyJWT

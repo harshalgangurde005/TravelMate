@@ -4,6 +4,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from app.database import engine
 from fastapi import FastAPI
+from app.routes import auth, users
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -13,7 +14,9 @@ app = FastAPI(
     description="AI Travel Planning and Booking Assistant",
     version="1.0.0"
 )
-
+# Register API routers
+app.include_router(auth.router)
+app.include_router(users.router)
 
 # Configure CORS for local frontend development
 app.add_middleware(
