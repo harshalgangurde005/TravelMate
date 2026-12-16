@@ -1,0 +1,141 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/destinations/search?name=string&state=string&category=string&budget=1125&month=March&days=5452&skip=0&limit=100"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    name: string
+    state: string
+    category: string
+    budget: "1125"
+    month: March
+    days: "5452"
+    skip: "0"
+    limit: "100"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "name": "string",
+          "state": "string",
+          "description": "string",
+          "category": "string",
+          "id": 8929,
+          "created_at": "1974-06-17T23:27:21.333Z",
+          "country": "India",
+          "best_months": "string",
+          "min_budget": 1241,
+          "max_budget": 3016,
+          "recommended_days": 1316,
+          "latitude": 33.463191874238674,
+          "longitude": -163.61133585609736,
+          "image_url": "string"
+        },
+        {
+          "name": "string",
+          "state": "string",
+          "description": "string",
+          "category": "string",
+          "id": 9724,
+          "created_at": "1974-01-06T21:08:25.666Z",
+          "country": "India",
+          "best_months": "string",
+          "min_budget": 1466,
+          "max_budget": 8384,
+          "recommended_days": 6346,
+          "latitude": 61.060780173265016,
+          "longitude": 98.67774488753128,
+          "image_url": "string"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "title": "Response Search Destinations Destinations Search Get",
+        "items": {
+          "title": "DestinationResponse",
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100,
+              "title": "Name"
+            },
+            "state": {
+              "type": "string",
+              "maxLength": 100,
+              "title": "State"
+            },
+            "country": {
+              "type": "string",
+              "title": "Country"
+            },
+            "description": {
+              "type": "string",
+              "title": "Description"
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 100,
+              "title": "Category"
+            },
+            "best_months": {
+              "type": "string"
+            },
+            "min_budget": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_budget": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "recommended_days": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "latitude": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "image_url": {
+              "type": "string"
+            },
+            "id": {
+              "type": "integer",
+              "title": "Id"
+            },
+            "created_at": {
+              "type": "string",
+              "title": "Created At",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "name",
+            "state",
+            "description",
+            "category",
+            "id",
+            "created_at"
+          ]
+        }
+      }
+order: 1000

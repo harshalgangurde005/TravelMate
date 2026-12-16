@@ -1,0 +1,191 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/destinations?skip=0&limit=100"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    skip: "0"
+    limit: "100"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "name": "string",
+          "state": "string",
+          "description": "string",
+          "category": "string",
+          "id": 2879,
+          "created_at": "1993-03-11T05:43:48.519Z",
+          "country": "India",
+          "best_months": "string",
+          "min_budget": 2979,
+          "max_budget": 9555,
+          "recommended_days": 3696,
+          "latitude": 24.093906255516814,
+          "longitude": -113.79389934016062,
+          "image_url": "string"
+        },
+        {
+          "name": "string",
+          "state": "string",
+          "description": "string",
+          "category": "string",
+          "id": 4748,
+          "created_at": "1983-10-07T20:23:11.392Z",
+          "country": "India",
+          "best_months": "string",
+          "min_budget": 5894,
+          "max_budget": 7463,
+          "recommended_days": 7697,
+          "latitude": -22.3410260338149,
+          "longitude": 70.4907895673434,
+          "image_url": "string"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "title": "Response Get Destinations Destinations Get",
+        "items": {
+          "title": "DestinationResponse",
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100,
+              "title": "Name"
+            },
+            "state": {
+              "type": "string",
+              "maxLength": 100,
+              "title": "State"
+            },
+            "country": {
+              "type": "string",
+              "title": "Country"
+            },
+            "description": {
+              "type": "string",
+              "title": "Description"
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 100,
+              "title": "Category"
+            },
+            "best_months": {
+              "title": "Best Months",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "min_budget": {
+              "title": "Min Budget",
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "max_budget": {
+              "title": "Max Budget",
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "recommended_days": {
+              "title": "Recommended Days",
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "latitude": {
+              "title": "Latitude",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "longitude": {
+              "title": "Longitude",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "image_url": {
+              "title": "Image Url",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "title": "Id"
+            },
+            "created_at": {
+              "type": "string",
+              "title": "Created At",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "name",
+            "state",
+            "description",
+            "category",
+            "id",
+            "created_at"
+          ]
+        }
+      }
+order: 1000

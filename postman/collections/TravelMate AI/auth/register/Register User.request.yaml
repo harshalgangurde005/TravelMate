@@ -1,0 +1,47 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "full_name": "string",
+      "email": "VSQYJVcGiJXfqh@Pw.owrh",
+      "password": "stringstring"
+    }
+  $type: |-
+    {
+      "title": "UserCreate",
+      "type": "object",
+      "properties": {
+        "full_name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "title": "Full Name"
+        },
+        "email": {
+          "type": "string",
+          "title": "Email",
+          "format": "email"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "title": "Password"
+        }
+      },
+      "required": [
+        "full_name",
+        "email",
+        "password"
+      ]
+    }
+settings: {}
+examples: ./.resources/Register User.resources/examples
+order: 1000

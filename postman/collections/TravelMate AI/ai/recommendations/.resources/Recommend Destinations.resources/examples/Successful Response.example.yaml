@@ -1,0 +1,60 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/ai/recommendations"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "origin": "string",
+        "month": "July",
+        "days": 19,
+        "budget": 9522,
+        "travelers": 24,
+        "interests": "General sightseeing"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "feature": "string",
+        "response": "string",
+        "success": true
+      }
+    $type: |-
+      {
+        "title": "AIResponse",
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "response": {
+            "type": "string",
+            "title": "Response"
+          }
+        },
+        "required": [
+          "feature",
+          "response"
+        ]
+      }
+order: 1000

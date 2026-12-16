@@ -1,0 +1,87 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/ai/compare"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "destination_one": "string",
+      "destination_two": "string",
+      "month": "February",
+      "days": 28,
+      "budget": 9316,
+      "travelers": 15
+    }
+  $type: |-
+    {
+      "title": "ComparisonRequest",
+      "type": "object",
+      "properties": {
+        "destination_one": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "title": "Destination One"
+        },
+        "destination_two": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "title": "Destination Two"
+        },
+        "month": {
+          "type": "string",
+          "enum": [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+          ],
+          "title": "Month"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "title": "Days"
+        },
+        "budget": {
+          "type": "integer",
+          "title": "Budget"
+        },
+        "travelers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "title": "Travelers"
+        }
+      },
+      "required": [
+        "destination_one",
+        "destination_two",
+        "month",
+        "days",
+        "budget",
+        "travelers"
+      ],
+      "additionalProperties": false
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Compare Destinations.resources/examples
+order: 1000

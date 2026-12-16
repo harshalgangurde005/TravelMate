@@ -1,0 +1,167 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/trips/:trip_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: trip_id
+    value: "6556"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "title": "Trip Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "title": null,
+      "origin": "string",
+      "start_date": null,
+      "end_date": null,
+      "travelers": 3694,
+      "budget": 3947,
+      "interests": "string",
+      "travel_mode": null,
+      "status": null
+    }
+  $type: |-
+    {
+      "title": "TripUpdate",
+      "type": "object",
+      "properties": {
+        "title": {
+          "title": "Title",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 150
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "title": "Origin",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 150
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "start_date": {
+          "title": "Start Date",
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end_date": {
+          "title": "End Date",
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "travelers": {
+          "title": "Travelers",
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "title": "Budget",
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "interests": {
+          "title": "Interests",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "travel_mode": {
+          "title": "Travel Mode",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 50
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "title": "Status",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "planned",
+                "ongoing",
+                "completed",
+                "cancelled"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Update Trip.resources/examples
+order: 2000

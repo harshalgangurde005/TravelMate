@@ -1,0 +1,18 @@
+$kind: collection
+description: AI Travel Planning and Booking Assistant
+variables:
+  - key: access_token
+    secret: true
+    disabled: false
+  - key: baseUrl
+    value: ""
+    disabled: false
+auth:
+  - id: 6f4241fa-3117-48cc-8dcd-81216dfdc5f1
+    type: bearer
+    name: Bearer Token
+    credentials:
+      token: "{{access_token}}"
+  - id: 667d235c-abef-49d7-8850-323997a82b46
+    type: apikey
+    name: API Key

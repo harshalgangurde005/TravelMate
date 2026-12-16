@@ -1,0 +1,64 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/ai/chat"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+        "message": "Suggest 5 best places to visit in Manali"
+    }
+  $type: |-
+    {
+      "title": "ChatRequest",
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "title": "Message"
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{access_token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Chat API successful", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("AI response successful", function () {
+          const data = pm.response.json();
+
+          pm.expect(data.success).to.eql(true);
+      });
+
+      pm.test("Correct AI feature", function () {
+          const data = pm.response.json();
+
+          pm.expect(data.feature).to.eql("chat");
+      });
+
+      pm.test("AI response is not empty", function () {
+          const data = pm.response.json();
+
+          pm.expect(data.response).to.be.a("string");
+          pm.expect(data.response.trim().length)
+              .to.be.greaterThan(0);
+      });
+    language: text/javascript
+settings: {}
+examples: ./.resources/Chat.resources/examples
+order: 1000

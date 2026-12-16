@@ -1,0 +1,78 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/ai/booking-assistance"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "booking_type": "Train",
+      "origin": "string",
+      "destination": "string",
+      "travel_date": "1974-06-16",
+      "travelers": 43,
+      "budget": 6475
+    }
+  $type: |-
+    {
+      "title": "BookingAssistanceRequest",
+      "type": "object",
+      "properties": {
+        "booking_type": {
+          "type": "string",
+          "enum": [
+            "Hotel",
+            "Flight",
+            "Train",
+            "Bus"
+          ],
+          "title": "Booking Type"
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "title": "Origin"
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "title": "Destination"
+        },
+        "travel_date": {
+          "type": "string",
+          "title": "Travel Date",
+          "format": "date"
+        },
+        "travelers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "title": "Travelers"
+        },
+        "budget": {
+          "type": "integer",
+          "title": "Budget"
+        }
+      },
+      "required": [
+        "booking_type",
+        "origin",
+        "destination",
+        "travel_date",
+        "travelers",
+        "budget"
+      ],
+      "additionalProperties": false
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Booking Assistance.resources/examples
+order: 1000

@@ -1,0 +1,10 @@
+# Use this workspace to collaborate
+workspace:
+  id: ad989717-15d8-4228-842f-af1be33abf26
+
+localResources:
+  specs:
+    - ../postman/specs/TravelMate AI/index.json
+resourceNameMappings:
+  specs:
+    - ../postman/specs/TravelMate AI/index.json: TravelMate AI

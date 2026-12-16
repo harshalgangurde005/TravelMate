@@ -1,0 +1,86 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/ai/itinerary"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "origin": "string",
+      "destination": "string",
+      "days": 6,
+      "travelers": 45,
+      "budget": 4167,
+      "interests": "General sightseeing",
+      "travel_mode": "Any"
+    }
+  $type: |-
+    {
+      "title": "AIItineraryRequest",
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "title": "Origin"
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "title": "Destination"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "title": "Days"
+        },
+        "travelers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "title": "Travelers"
+        },
+        "budget": {
+          "type": "integer",
+          "title": "Budget"
+        },
+        "interests": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "title": "Interests"
+        },
+        "travel_mode": {
+          "type": "string",
+          "enum": [
+            "Train",
+            "Flight",
+            "Bus",
+            "Car",
+            "Any"
+          ],
+          "title": "Travel Mode"
+        }
+      },
+      "required": [
+        "origin",
+        "destination",
+        "days",
+        "travelers",
+        "budget"
+      ],
+      "additionalProperties": false
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Generate Itinerary.resources/examples
+order: 1000

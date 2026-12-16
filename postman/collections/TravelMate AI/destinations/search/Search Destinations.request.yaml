@@ -1,0 +1,116 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/destinations/search?name=string&state=string&category=string&budget=1125&month=March&days=5452&skip=0&limit=100"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: name
+    value: string
+    disabled: false
+    description: ""
+    $type: string
+  - key: state
+    value: string
+    disabled: false
+    description: ""
+    $type: string
+  - key: category
+    value: string
+    disabled: false
+    description: ""
+    $type: string
+  - key: budget
+    value: "1125"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+  - key: month
+    value: March
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "January",
+              "February",
+              "March",
+              "April",
+              "May",
+              "June",
+              "July",
+              "August",
+              "September",
+              "October",
+              "November",
+              "December"
+            ]
+          }
+        }
+      }
+  - key: days
+    value: "5452"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+  - key: skip
+    value: "0"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "title": "Skip",
+            "type": "integer",
+            "default": 0,
+            "minimum": 0
+          }
+        }
+      }
+  - key: limit
+    value: "100"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "title": "Limit",
+            "type": "integer",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Search Destinations.resources/examples
+order: 1000

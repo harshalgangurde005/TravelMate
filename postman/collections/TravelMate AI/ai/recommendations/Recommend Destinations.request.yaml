@@ -1,0 +1,114 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/ai/recommendations"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+        "origin": "Nashik",
+        "month": "January",
+        "days": 5,
+        "budget": 35000,
+        "travelers": 2,
+        "interests": "Nature, Mountains and Adventure"
+    }
+  $type: |-
+    {
+      "title": "RecommendationRequest",
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "title": "Origin"
+        },
+        "month": {
+          "type": "string",
+          "enum": [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+          ],
+          "title": "Month"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "title": "Days"
+        },
+        "budget": {
+          "type": "integer",
+          "title": "Budget"
+        },
+        "travelers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "title": "Travelers"
+        },
+        "interests": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "title": "Interests"
+        }
+      },
+      "required": [
+        "origin",
+        "month",
+        "days",
+        "budget",
+        "travelers"
+      ],
+      "additionalProperties": false
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{access_token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Recommendation API successful", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("AI request successful", function () {
+          const data = pm.response.json();
+
+          pm.expect(data.success).to.eql(true);
+      });
+
+      pm.test("Correct AI feature", function () {
+          const data = pm.response.json();
+
+          pm.expect(data.feature)
+              .to.eql("destination_recommendation");
+      });
+
+      pm.test("Recommendations are not empty", function () {
+          const data = pm.response.json();
+
+          pm.expect(data.response).to.be.a("string");
+          pm.expect(data.response.trim().length)
+              .to.be.greaterThan(0);
+      });
+    language: text/javascript
+settings: {}
+examples: ./.resources/Recommend Destinations.resources/examples
+order: 1000

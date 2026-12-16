@@ -1,0 +1,365 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/trips/:trip_id"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    trip_id: "6556"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "destination_id": 3763,
+        "title": "string",
+        "origin": "string",
+        "start_date": "2014-12-04",
+        "end_date": "1985-01-09",
+        "budget": 2273,
+        "id": 4931,
+        "user_id": 1030,
+        "status": "cancelled",
+        "created_at": "2015-06-28T02:20:40.374Z",
+        "updated_at": "2015-12-08T20:06:02.781Z",
+        "destination": {
+          "name": "string",
+          "state": "string",
+          "description": "string",
+          "category": "string",
+          "id": 2299,
+          "created_at": "1994-11-01T16:20:58.464Z",
+          "country": "India",
+          "best_months": "string",
+          "min_budget": 3316,
+          "max_budget": 3240,
+          "recommended_days": 9633,
+          "latitude": 18.44752004002771,
+          "longitude": 8.40832763437507,
+          "image_url": "string"
+        },
+        "travelers": 1,
+        "interests": null,
+        "travel_mode": null,
+        "itineraries": [
+          {
+            "day_number": 6762,
+            "activity_order": 2571,
+            "title": "string",
+            "id": 449,
+            "trip_id": 6666,
+            "created_at": "1991-01-07T22:30:36.819Z",
+            "place_id": null,
+            "description": null,
+            "start_time": "20:44:00.386Z",
+            "end_time": null,
+            "estimated_cost": 0
+          },
+          {
+            "day_number": 2126,
+            "activity_order": 2424,
+            "title": "string",
+            "id": 4096,
+            "trip_id": 6908,
+            "created_at": "1986-10-09T07:59:45.412Z",
+            "place_id": null,
+            "description": "string",
+            "start_time": null,
+            "end_time": "02:44:47.758Z",
+            "estimated_cost": 0
+          }
+        ]
+      }
+    $type: |-
+      {
+        "title": "TripDetailResponse",
+        "type": "object",
+        "properties": {
+          "destination_id": {
+            "type": "integer",
+            "title": "Destination Id"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 150,
+            "title": "Title"
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 150,
+            "title": "Origin"
+          },
+          "start_date": {
+            "type": "string",
+            "title": "Start Date",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "title": "End Date",
+            "format": "date"
+          },
+          "travelers": {
+            "type": "integer",
+            "minimum": 1,
+            "title": "Travelers"
+          },
+          "budget": {
+            "type": "integer",
+            "minimum": 0,
+            "title": "Budget"
+          },
+          "interests": {
+            "title": "Interests",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "travel_mode": {
+            "title": "Travel Mode",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "planned",
+              "ongoing",
+              "completed",
+              "cancelled"
+            ],
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At",
+            "format": "date-time"
+          },
+          "destination": {
+            "type": "object",
+            "title": "DestinationResponse",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100,
+                "title": "Name"
+              },
+              "state": {
+                "type": "string",
+                "maxLength": 100,
+                "title": "State"
+              },
+              "country": {
+                "type": "string",
+                "title": "Country"
+              },
+              "description": {
+                "type": "string",
+                "title": "Description"
+              },
+              "category": {
+                "type": "string",
+                "maxLength": 100,
+                "title": "Category"
+              },
+              "best_months": {
+                "type": "string"
+              },
+              "min_budget": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "max_budget": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "recommended_days": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "latitude": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "image_url": {
+                "type": "string"
+              },
+              "id": {
+                "type": "integer",
+                "title": "Id"
+              },
+              "created_at": {
+                "type": "string",
+                "title": "Created At",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "name",
+              "state",
+              "description",
+              "category",
+              "id",
+              "created_at"
+            ]
+          },
+          "itineraries": {
+            "type": "array",
+            "title": "Itineraries",
+            "items": {
+              "title": "ItineraryResponse",
+              "type": "object",
+              "properties": {
+                "place_id": {
+                  "title": "Place Id",
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "day_number": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "title": "Day Number"
+                },
+                "activity_order": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "title": "Activity Order"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 200,
+                  "title": "Title"
+                },
+                "description": {
+                  "title": "Description",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "start_time": {
+                  "title": "Start Time",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "end_time": {
+                  "title": "End Time",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "estimated_cost": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "title": "Estimated Cost"
+                },
+                "id": {
+                  "type": "integer",
+                  "title": "Id"
+                },
+                "trip_id": {
+                  "type": "integer",
+                  "title": "Trip Id"
+                },
+                "created_at": {
+                  "type": "string",
+                  "title": "Created At",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "day_number",
+                "activity_order",
+                "title",
+                "id",
+                "trip_id",
+                "created_at"
+              ]
+            }
+          }
+        },
+        "required": [
+          "destination_id",
+          "title",
+          "origin",
+          "start_date",
+          "end_date",
+          "budget",
+          "id",
+          "user_id",
+          "status",
+          "created_at",
+          "updated_at",
+          "destination"
+        ]
+      }
+order: 1000

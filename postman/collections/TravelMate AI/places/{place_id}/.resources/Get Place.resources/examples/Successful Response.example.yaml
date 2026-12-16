@@ -1,0 +1,97 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/places/:place_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    place_id: "2137"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "string",
+        "description": "string",
+        "id": 6830,
+        "destination_id": 2116,
+        "created_at": "2002-10-06T19:25:44.878Z",
+        "category": "string",
+        "latitude": -64.91625543328492,
+        "longitude": 82.12449240815636,
+        "entry_fee": 199.67356238297262,
+        "visiting_hours": "string",
+        "recommended_hours": 2761.9150442271616,
+        "image_url": "string"
+      }
+    $type: |-
+      {
+        "title": "PlaceResponse",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 150,
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "category": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "entry_fee": {
+            "type": "number",
+            "minimum": 0
+          },
+          "visiting_hours": {
+            "type": "string"
+          },
+          "recommended_hours": {
+            "type": "number"
+          },
+          "image_url": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "destination_id": {
+            "type": "integer",
+            "title": "Destination Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "id",
+          "destination_id",
+          "created_at"
+        ]
+      }
+order: 1000

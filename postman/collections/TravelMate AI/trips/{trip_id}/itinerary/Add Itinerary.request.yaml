@@ -1,0 +1,124 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/trips/:trip_id/itinerary"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: trip_id
+    value: "6556"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "title": "Trip Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "day_number": 2391,
+      "activity_order": 2488,
+      "title": "string",
+      "place_id": 5058,
+      "description": "string",
+      "start_time": "05:17:01.819Z",
+      "end_time": "09:33:25.679Z",
+      "estimated_cost": 0
+    }
+  $type: |-
+    {
+      "title": "ItineraryCreate",
+      "type": "object",
+      "properties": {
+        "place_id": {
+          "title": "Place Id",
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "day_number": {
+          "type": "integer",
+          "minimum": 1,
+          "title": "Day Number"
+        },
+        "activity_order": {
+          "type": "integer",
+          "minimum": 1,
+          "title": "Activity Order"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200,
+          "title": "Title"
+        },
+        "description": {
+          "title": "Description",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "start_time": {
+          "title": "Start Time",
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end_time": {
+          "title": "End Time",
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "estimated_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "title": "Estimated Cost"
+        }
+      },
+      "required": [
+        "day_number",
+        "activity_order",
+        "title"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Add Itinerary.resources/examples
+order: 1000

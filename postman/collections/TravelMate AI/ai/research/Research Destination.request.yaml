@@ -1,0 +1,57 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/ai/research"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "destination": "string",
+      "month": "May"
+    }
+  $type: |-
+    {
+      "title": "ResearchRequest",
+      "type": "object",
+      "properties": {
+        "destination": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "title": "Destination"
+        },
+        "month": {
+          "type": "string",
+          "enum": [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+          ],
+          "title": "Month"
+        }
+      },
+      "required": [
+        "destination",
+        "month"
+      ],
+      "additionalProperties": false
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Research Destination.resources/examples
+order: 1000

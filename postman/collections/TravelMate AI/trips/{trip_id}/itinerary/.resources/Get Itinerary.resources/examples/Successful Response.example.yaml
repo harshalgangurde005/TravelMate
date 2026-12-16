@@ -1,0 +1,151 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/trips/:trip_id/itinerary"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    trip_id: "6556"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "day_number": 6529,
+          "activity_order": 1740,
+          "title": "string",
+          "id": 5412,
+          "trip_id": 2137,
+          "created_at": "1976-09-29T23:37:02.667Z",
+          "place_id": 9234,
+          "description": "string",
+          "start_time": "16:01:35.089Z",
+          "end_time": "02:58:31.925Z",
+          "estimated_cost": 0
+        },
+        {
+          "day_number": 7937,
+          "activity_order": 4928,
+          "title": "string",
+          "id": 2515,
+          "trip_id": 3735,
+          "created_at": "1961-09-12T06:47:31.553Z",
+          "place_id": 8918,
+          "description": "string",
+          "start_time": "05:00:40.729Z",
+          "end_time": "18:50:54.633Z",
+          "estimated_cost": 0
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "title": "Response Get Itinerary Trips  Trip Id  Itinerary Get",
+        "items": {
+          "title": "ItineraryResponse",
+          "type": "object",
+          "properties": {
+            "place_id": {
+              "title": "Place Id",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "day_number": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Day Number"
+            },
+            "activity_order": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Activity Order"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200,
+              "title": "Title"
+            },
+            "description": {
+              "title": "Description",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "start_time": {
+              "title": "Start Time",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "end_time": {
+              "title": "End Time",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "estimated_cost": {
+              "type": "integer",
+              "minimum": 0,
+              "title": "Estimated Cost"
+            },
+            "id": {
+              "type": "integer",
+              "title": "Id"
+            },
+            "trip_id": {
+              "type": "integer",
+              "title": "Trip Id"
+            },
+            "created_at": {
+              "type": "string",
+              "title": "Created At",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "day_number",
+            "activity_order",
+            "title",
+            "id",
+            "trip_id",
+            "created_at"
+          ]
+        }
+      }
+order: 1000

@@ -1,0 +1,320 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/destinations/:destination_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    destination_id: "8241"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "string",
+        "state": "string",
+        "description": "string",
+        "category": "string",
+        "id": 3221,
+        "created_at": "1998-05-21T21:53:12.900Z",
+        "country": "India",
+        "best_months": "string",
+        "min_budget": null,
+        "max_budget": 5873,
+        "recommended_days": null,
+        "latitude": 52.08920544424282,
+        "longitude": -111.19310457858458,
+        "image_url": null,
+        "places": [
+          {
+            "name": "string",
+            "description": "string",
+            "id": 9608,
+            "destination_id": 8230,
+            "created_at": "1993-12-03T09:35:43.645Z",
+            "category": "string",
+            "latitude": null,
+            "longitude": 149.85347433423294,
+            "entry_fee": 5303.261934078411,
+            "visiting_hours": "string",
+            "recommended_hours": 1714.3969121611017,
+            "image_url": null
+          },
+          {
+            "name": "string",
+            "description": "string",
+            "id": 1201,
+            "destination_id": 9765,
+            "created_at": "2002-10-09T00:15:39.052Z",
+            "category": "string",
+            "latitude": -16.422421708258327,
+            "longitude": -135.00382770825934,
+            "entry_fee": 9091.602241072553,
+            "visiting_hours": "string",
+            "recommended_hours": null,
+            "image_url": "string"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "title": "DestinationDetailResponse",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "title": "Name"
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "State"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Category"
+          },
+          "best_months": {
+            "title": "Best Months",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "min_budget": {
+            "title": "Min Budget",
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_budget": {
+            "title": "Max Budget",
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recommended_days": {
+            "title": "Recommended Days",
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "latitude": {
+            "title": "Latitude",
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "longitude": {
+            "title": "Longitude",
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "image_url": {
+            "title": "Image Url",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At",
+            "format": "date-time"
+          },
+          "places": {
+            "type": "array",
+            "title": "Places",
+            "items": {
+              "title": "PlaceResponse",
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 150,
+                  "title": "Name"
+                },
+                "description": {
+                  "type": "string",
+                  "title": "Description"
+                },
+                "category": {
+                  "title": "Category",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "latitude": {
+                  "title": "Latitude",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "longitude": {
+                  "title": "Longitude",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "entry_fee": {
+                  "title": "Entry Fee",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "visiting_hours": {
+                  "title": "Visiting Hours",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "recommended_hours": {
+                  "title": "Recommended Hours",
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "image_url": {
+                  "title": "Image Url",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "id": {
+                  "type": "integer",
+                  "title": "Id"
+                },
+                "destination_id": {
+                  "type": "integer",
+                  "title": "Destination Id"
+                },
+                "created_at": {
+                  "type": "string",
+                  "title": "Created At",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "name",
+                "description",
+                "id",
+                "destination_id",
+                "created_at"
+              ]
+            }
+          }
+        },
+        "required": [
+          "name",
+          "state",
+          "description",
+          "category",
+          "id",
+          "created_at"
+        ]
+      }
+order: 1000

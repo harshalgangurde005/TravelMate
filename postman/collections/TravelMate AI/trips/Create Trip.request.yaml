@@ -1,0 +1,102 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/trips"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "destination_id": 1754,
+      "title": "string",
+      "origin": "string",
+      "start_date": "2017-09-30",
+      "end_date": "1947-06-02",
+      "budget": 5120,
+      "travelers": 1,
+      "interests": null,
+      "travel_mode": null
+    }
+  $type: |-
+    {
+      "title": "TripCreate",
+      "type": "object",
+      "properties": {
+        "destination_id": {
+          "type": "integer",
+          "title": "Destination Id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150,
+          "title": "Title"
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150,
+          "title": "Origin"
+        },
+        "start_date": {
+          "type": "string",
+          "title": "Start Date",
+          "format": "date"
+        },
+        "end_date": {
+          "type": "string",
+          "title": "End Date",
+          "format": "date"
+        },
+        "travelers": {
+          "type": "integer",
+          "minimum": 1,
+          "title": "Travelers"
+        },
+        "budget": {
+          "type": "integer",
+          "minimum": 0,
+          "title": "Budget"
+        },
+        "interests": {
+          "title": "Interests",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "travel_mode": {
+          "title": "Travel Mode",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 50
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "destination_id",
+        "title",
+        "origin",
+        "start_date",
+        "end_date",
+        "budget"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Create Trip.resources/examples
+order: 1000

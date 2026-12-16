@@ -1,0 +1,54 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8000/auth/login
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+        "email": "demo@example.com",
+        "password": "DemoPassword123"
+    }
+  $type: |-
+    {
+      "title": "UserLogin",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "title": "Email",
+          "format": "email"
+        },
+        "password": {
+          "type": "string",
+          "maxLength": 128,
+          "title": "Password"
+        }
+      },
+      "required": [
+        "email",
+        "password"
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Login successful", function () {
+          pm.response.to.have.status(200);
+      });
+
+      if (pm.response.code === 200) {
+          const data = pm.response.json();
+
+          pm.collectionVariables.set(
+              "access_token",
+              data.access_token
+          );
+      }
+    language: text/javascript
+settings: {}
+examples: ./.resources/Login User.resources/examples
+order: 1000
