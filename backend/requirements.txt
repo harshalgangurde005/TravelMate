@@ -14,3 +14,4 @@ pytest
 pwdlib[argon2]
 PyJWT
 redis
+google-genai

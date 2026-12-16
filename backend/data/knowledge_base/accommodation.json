@@ -1,0 +1,43 @@
+
+[
+    {
+        "type": "Hostel",
+        "minimum_price": 300,
+        "maximum_price": 1000,
+        "price_unit": "per person per night",
+        "currency": "INR",
+        "suitable_for": ["Solo travelers", "Backpackers", "Students"]
+    },
+    {
+        "type": "Budget Hotel",
+        "minimum_price": 800,
+        "maximum_price": 2000,
+        "price_unit": "per room per night",
+        "currency": "INR",
+        "suitable_for": ["Budget travelers", "Couples"]
+    },
+    {
+        "type": "Mid-range Hotel",
+        "minimum_price": 2000,
+        "maximum_price": 5000,
+        "price_unit": "per room per night",
+        "currency": "INR",
+        "suitable_for": ["Families", "Couples", "Business travelers"]
+    },
+    {
+        "type": "Luxury Hotel",
+        "minimum_price": 5000,
+        "maximum_price": 20000,
+        "price_unit": "per room per night",
+        "currency": "INR",
+        "suitable_for": ["Luxury travelers", "Honeymoon couples"]
+    },
+    {
+        "type": "Homestay",
+        "minimum_price": 700,
+        "maximum_price": 3000,
+        "price_unit": "per room per night",
+        "currency": "INR",
+        "suitable_for": ["Families", "Cultural travelers", "Nature lovers"]
+    }
+]

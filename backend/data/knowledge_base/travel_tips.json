@@ -1,0 +1,48 @@
+
+[
+    {
+        "category": "Budget Planning",
+        "tips": [
+            "Include transportation, accommodation, food and sightseeing expenses.",
+            "Keep an additional emergency budget.",
+            "Compare prices before booking.",
+            "Consider traveling during the off-season."
+        ]
+    },
+    {
+        "category": "Travel Safety",
+        "tips": [
+            "Carry valid identification documents.",
+            "Check weather conditions before traveling.",
+            "Keep emergency contact numbers available.",
+            "Avoid unsafe and restricted locations."
+        ]
+    },
+    {
+        "category": "Mountain Travel",
+        "tips": [
+            "Carry suitable warm clothing.",
+            "Check road conditions before departure.",
+            "Allow sufficient time for acclimatization at high altitudes.",
+            "Verify availability of adventure activities."
+        ]
+    },
+    {
+        "category": "Beach Travel",
+        "tips": [
+            "Carry sunscreen and drinking water.",
+            "Follow lifeguard instructions.",
+            "Avoid swimming in restricted areas.",
+            "Use authorized water sports operators."
+        ]
+    },
+    {
+        "category": "Booking Guidelines",
+        "tips": [
+            "Verify live prices and availability.",
+            "Check cancellation and refund policies.",
+            "Use trusted booking platforms.",
+            "Never confirm a booking without user approval."
+        ]
+    }
+]

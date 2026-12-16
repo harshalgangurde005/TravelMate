@@ -35,3 +35,6 @@ Thumbs.db
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
+
+# Generated FAISS vector database
+backend/data/vector_store/

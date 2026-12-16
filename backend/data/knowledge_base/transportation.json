@@ -1,0 +1,58 @@
+
+[
+    {
+        "mode": "Train",
+        "description": "Suitable for budget-friendly and long-distance travel.",
+        "advantages": [
+            "Affordable",
+            "Comfortable for long journeys",
+            "Wide railway network"
+        ],
+        "limitations": [
+            "Limited seat availability",
+            "Fixed schedules",
+            "Some destinations require additional road travel"
+        ],
+        "booking_platform": "IRCTC"
+    },
+    {
+        "mode": "Flight",
+        "description": "Suitable for long-distance and time-sensitive trips.",
+        "advantages": [
+            "Fast transportation",
+            "Saves travel time"
+        ],
+        "limitations": [
+            "Potentially expensive",
+            "Baggage restrictions",
+            "Airport transfer costs"
+        ]
+    },
+    {
+        "mode": "Bus",
+        "description": "Suitable for regional and intercity travel.",
+        "advantages": [
+            "Affordable options",
+            "Access to smaller towns"
+        ],
+        "limitations": [
+            "Traffic delays",
+            "Comfort varies by operator"
+        ]
+    },
+    {
+        "mode": "Car",
+        "description": "Suitable for road trips, families and flexible itineraries.",
+        "advantages": [
+            "Flexible schedule",
+            "Door-to-door transportation",
+            "Convenient sightseeing"
+        ],
+        "limitations": [
+            "Fuel or charging expenses",
+            "Toll charges",
+            "Driver fatigue",
+            "Parking expenses"
+        ]
+    }
+]

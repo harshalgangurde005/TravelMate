@@ -13,8 +13,14 @@ from app.routes import (
     destinations,
     places,
     trips,
-    itinerary
+    itinerary,
+    ai
 )
+
+
+# ==========================================
+# Initialize FastAPI Application
+# ==========================================
 
 app = FastAPI(
     title="TravelMate AI",
@@ -22,28 +28,56 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Register API Routers
-app.include_router(auth.router)
-app.include_router(users.router)
-app.include_router(destinations.router)
-app.include_router(places.router)
-app.include_router(trips.router)
-app.include_router(itinerary.router)
 
+# ==========================================
 # CORS Configuration
+# ==========================================
+
 app.add_middleware(
     CORSMiddleware,
+
     allow_origins=[
         "http://localhost:5500",
         "http://127.0.0.1:5500"
     ],
+
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
 )
 
-# Home API
-@app.get("/")
+
+# ==========================================
+# Register API Routers
+# ==========================================
+
+# Authentication APIs
+app.include_router(auth.router)
+
+# User Management APIs
+app.include_router(users.router)
+
+# Destination Management APIs
+app.include_router(destinations.router)
+
+# Tourist Places APIs
+app.include_router(places.router)
+
+# Trip Management APIs
+app.include_router(trips.router)
+
+# Itinerary Management APIs
+app.include_router(itinerary.router)
+
+# AI Travel Assistant APIs
+app.include_router(ai.router)
+
+
+# ==========================================
+# Home Endpoint
+# ==========================================
+
+@app.get("/", tags=["General"])
 def home():
 
     return {
@@ -52,8 +86,12 @@ def home():
         "status": "Running"
     }
 
-# Backend Health API
-@app.get("/health")
+
+# ==========================================
+# Backend Health Check
+# ==========================================
+
+@app.get("/health", tags=["Health Check"])
 def health_check():
 
     return {
@@ -61,11 +99,16 @@ def health_check():
         "message": "Backend server is working"
     }
 
-# PostgreSQL Health API
-@app.get("/health/database")
+
+# ==========================================
+# PostgreSQL Database Health Check
+# ==========================================
+
+@app.get("/health/database", tags=["Health Check"])
 def database_health():
 
     try:
+
         with engine.connect() as connection:
 
             result = connection.execute(
@@ -85,8 +128,12 @@ def database_health():
             detail="Database connection failed"
         )
 
-# Redis Health API
-@app.get("/health/redis")
+
+# ==========================================
+# Redis Cloud Health Check
+# ==========================================
+
+@app.get("/health/redis", tags=["Health Check"])
 def redis_health():
 
     if check_redis_connection():

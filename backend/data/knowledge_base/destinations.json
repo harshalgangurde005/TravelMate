@@ -1,0 +1,246 @@
+
+[
+    {
+        "id": 1,
+        "name": "Manali",
+        "state": "Himachal Pradesh",
+        "country": "India",
+        "category": "Hill Station",
+        "description": "Manali is a Himalayan hill station known for mountains, valleys, adventure activities and scenic landscapes.",
+        "best_months": ["March", "April", "May", "June", "October", "November"],
+        "recommended_days": 4,
+        "budget_per_person": {
+            "minimum": 5000,
+            "maximum": 15000,
+            "currency": "INR"
+        },
+        "attractions": [
+            "Solang Valley",
+            "Hadimba Devi Temple",
+            "Jogini Falls",
+            "Old Manali",
+            "Atal Tunnel"
+        ],
+        "activities": [
+            "Trekking",
+            "Sightseeing",
+            "Paragliding",
+            "Snow activities when available"
+        ],
+        "nearest_airport": "Bhuntar Airport",
+        "railway_access": "Travel by rail to Chandigarh and continue by road",
+        "local_food": ["Siddu", "Trout Fish", "Himachali Dham"]
+    },
+    {
+        "id": 2,
+        "name": "Goa",
+        "state": "Goa",
+        "country": "India",
+        "category": "Beach",
+        "description": "Goa is known for beaches, Portuguese heritage, seafood, nightlife and water sports.",
+        "best_months": ["November", "December", "January", "February"],
+        "recommended_days": 4,
+        "budget_per_person": {
+            "minimum": 6000,
+            "maximum": 20000,
+            "currency": "INR"
+        },
+        "attractions": [
+            "Baga Beach",
+            "Calangute Beach",
+            "Fort Aguada",
+            "Basilica of Bom Jesus",
+            "Palolem Beach"
+        ],
+        "activities": [
+            "Beach sightseeing",
+            "Water sports",
+            "Cruises",
+            "Heritage tours"
+        ],
+        "nearest_airport": "Dabolim Airport or Manohar International Airport",
+        "railway_access": "Madgaon or Thivim Railway Station",
+        "local_food": ["Goan Fish Curry", "Bebinca", "Xacuti"]
+    },
+    {
+        "id": 3,
+        "name": "Jaipur",
+        "state": "Rajasthan",
+        "country": "India",
+        "category": "Heritage",
+        "description": "Jaipur is the Pink City of India, famous for royal palaces, forts, traditional markets and Rajasthani culture.",
+        "best_months": ["October", "November", "December", "January", "February", "March"],
+        "recommended_days": 3,
+        "budget_per_person": {
+            "minimum": 4000,
+            "maximum": 12000,
+            "currency": "INR"
+        },
+        "attractions": [
+            "Hawa Mahal",
+            "Amber Fort",
+            "City Palace",
+            "Jantar Mantar",
+            "Nahargarh Fort"
+        ],
+        "activities": [
+            "Heritage tours",
+            "Photography",
+            "Shopping",
+            "Cultural experiences"
+        ],
+        "nearest_airport": "Jaipur International Airport",
+        "railway_access": "Jaipur Junction",
+        "local_food": ["Dal Baati Churma", "Ghewar", "Pyaaz Kachori"]
+    },
+    {
+        "id": 4,
+        "name": "Srinagar",
+        "state": "Jammu and Kashmir",
+        "country": "India",
+        "category": "Nature",
+        "description": "Srinagar is known for lakes, houseboats, Mughal gardens and Himalayan scenery.",
+        "best_months": ["April", "May", "June", "July", "August", "September"],
+        "recommended_days": 5,
+        "budget_per_person": {
+            "minimum": 10000,
+            "maximum": 25000,
+            "currency": "INR"
+        },
+        "attractions": [
+            "Dal Lake",
+            "Shalimar Bagh",
+            "Nishat Bagh",
+            "Pari Mahal"
+        ],
+        "activities": [
+            "Shikara rides",
+            "Houseboat stays",
+            "Garden sightseeing",
+            "Photography"
+        ],
+        "nearest_airport": "Srinagar Airport",
+        "railway_access": "Srinagar Railway Station",
+        "local_food": ["Rogan Josh", "Kahwa", "Kashmiri Wazwan"]
+    },
+    {
+        "id": 5,
+        "name": "Munnar",
+        "state": "Kerala",
+        "country": "India",
+        "category": "Nature",
+        "description": "Munnar is a hill destination famous for tea plantations, green valleys, wildlife and waterfalls.",
+        "best_months": ["September", "October", "November", "December", "January", "February", "March"],
+        "recommended_days": 3,
+        "budget_per_person": {
+            "minimum": 6000,
+            "maximum": 15000,
+            "currency": "INR"
+        },
+        "attractions": [
+            "Tea Museum",
+            "Mattupetty Dam",
+            "Eravikulam National Park",
+            "Top Station"
+        ],
+        "activities": [
+            "Tea plantation tours",
+            "Trekking",
+            "Wildlife sightseeing",
+            "Photography"
+        ],
+        "nearest_airport": "Cochin International Airport",
+        "railway_access": "Aluva Railway Station followed by road travel",
+        "local_food": ["Appam", "Kerala Sadya", "Puttu"]
+    },
+    {
+        "id": 6,
+        "name": "Ooty",
+        "state": "Tamil Nadu",
+        "country": "India",
+        "category": "Hill Station",
+        "description": "Ooty is a Nilgiri hill station known for gardens, lakes, tea estates and mountain railway journeys.",
+        "best_months": ["March", "April", "May", "June", "September", "October"],
+        "recommended_days": 3,
+        "budget_per_person": {
+            "minimum": 5000,
+            "maximum": 12000,
+            "currency": "INR"
+        },
+        "attractions": [
+            "Ooty Lake",
+            "Botanical Garden",
+            "Doddabetta Peak",
+            "Rose Garden"
+        ],
+        "activities": [
+            "Boating",
+            "Sightseeing",
+            "Mountain railway journey",
+            "Nature walks"
+        ],
+        "nearest_airport": "Coimbatore International Airport",
+        "railway_access": "Udagamandalam via Nilgiri Mountain Railway",
+        "local_food": ["Homemade Chocolates", "Dosa", "Idli"]
+    },
+    {
+        "id": 7,
+        "name": "Mahabaleshwar",
+        "state": "Maharashtra",
+        "country": "India",
+        "category": "Hill Station",
+        "description": "Mahabaleshwar is a Western Ghats hill station known for strawberries, viewpoints, valleys and pleasant scenery.",
+        "best_months": ["October", "November", "December", "January", "February", "March", "April", "May"],
+        "recommended_days": 2,
+        "budget_per_person": {
+            "minimum": 3000,
+            "maximum": 8000,
+            "currency": "INR"
+        },
+        "attractions": [
+            "Venna Lake",
+            "Mapro Garden",
+            "Arthur Seat",
+            "Pratapgad Fort"
+        ],
+        "activities": [
+            "Boating",
+            "Sightseeing",
+            "Strawberry farm visits",
+            "Nature walks"
+        ],
+        "nearest_airport": "Pune Airport",
+        "railway_access": "Satara Railway Station followed by road travel",
+        "local_food": ["Strawberry Cream", "Misal Pav", "Maharashtrian Thali"]
+    },
+    {
+        "id": 8,
+        "name": "Varanasi",
+        "state": "Uttar Pradesh",
+        "country": "India",
+        "category": "Spiritual",
+        "description": "Varanasi is a historic spiritual city known for temples, Ganga ghats, religious ceremonies and traditional culture.",
+        "best_months": ["October", "November", "December", "January", "February", "March"],
+        "recommended_days": 3,
+        "budget_per_person": {
+            "minimum": 3000,
+            "maximum": 10000,
+            "currency": "INR"
+        },
+        "attractions": [
+            "Kashi Vishwanath Temple",
+            "Dashashwamedh Ghat",
+            "Assi Ghat",
+            "Sarnath"
+        ],
+        "activities": [
+            "Temple visits",
+            "Ganga Aarti",
+            "Boat rides",
+            "Heritage walks"
+        ],
+        "nearest_airport": "Lal Bahadur Shastri International Airport",
+        "railway_access": "Varanasi Junction",
+        "local_food": ["Kachori Sabzi", "Banarasi Paan", "Lassi"]
+    }
+]
