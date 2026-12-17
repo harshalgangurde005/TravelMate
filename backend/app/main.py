@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -14,13 +15,10 @@ from app.routes import (
     places,
     trips,
     itinerary,
-    ai
+    ai,
+    rag
 )
 
-
-# ==========================================
-# Initialize FastAPI Application
-# ==========================================
 
 app = FastAPI(
     title="TravelMate AI",
@@ -29,53 +27,33 @@ app = FastAPI(
 )
 
 
-# ==========================================
 # CORS Configuration
-# ==========================================
 
 app.add_middleware(
     CORSMiddleware,
-
     allow_origins=[
         "http://localhost:5500",
         "http://127.0.0.1:5500"
     ],
-
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
 )
 
 
-# ==========================================
 # Register API Routers
-# ==========================================
 
-# Authentication APIs
 app.include_router(auth.router)
-
-# User Management APIs
 app.include_router(users.router)
-
-# Destination Management APIs
 app.include_router(destinations.router)
-
-# Tourist Places APIs
 app.include_router(places.router)
-
-# Trip Management APIs
 app.include_router(trips.router)
-
-# Itinerary Management APIs
 app.include_router(itinerary.router)
-
-# AI Travel Assistant APIs
 app.include_router(ai.router)
+app.include_router(rag.router)
 
 
-# ==========================================
-# Home Endpoint
-# ==========================================
+# Home API
 
 @app.get("/", tags=["General"])
 def home():
@@ -87,9 +65,7 @@ def home():
     }
 
 
-# ==========================================
 # Backend Health Check
-# ==========================================
 
 @app.get("/health", tags=["Health Check"])
 def health_check():
@@ -100,9 +76,7 @@ def health_check():
     }
 
 
-# ==========================================
-# PostgreSQL Database Health Check
-# ==========================================
+# PostgreSQL Health Check
 
 @app.get("/health/database", tags=["Health Check"])
 def database_health():
@@ -129,9 +103,7 @@ def database_health():
         )
 
 
-# ==========================================
-# Redis Cloud Health Check
-# ==========================================
+# Redis Health Check
 
 @app.get("/health/redis", tags=["Health Check"])
 def redis_health():
