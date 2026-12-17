@@ -1,11 +1,14 @@
 
 from fastapi import FastAPI, HTTPException
+
 from fastapi.middleware.cors import CORSMiddleware
 
 from sqlalchemy import text
+
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.database import engine
+
 from app.redis_client import check_redis_connection
 
 from app.routes import (
@@ -16,7 +19,8 @@ from app.routes import (
     trips,
     itinerary,
     ai,
-    rag
+    rag,
+    workflow
 )
 
 
@@ -27,33 +31,44 @@ app = FastAPI(
 )
 
 
-# CORS Configuration
+# CORS configuration
 
 app.add_middleware(
     CORSMiddleware,
+
     allow_origins=[
         "http://localhost:5500",
         "http://127.0.0.1:5500"
     ],
+
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
 )
 
 
-# Register API Routers
+# Register API routers
 
 app.include_router(auth.router)
+
 app.include_router(users.router)
+
 app.include_router(destinations.router)
+
 app.include_router(places.router)
+
 app.include_router(trips.router)
+
 app.include_router(itinerary.router)
+
 app.include_router(ai.router)
+
 app.include_router(rag.router)
 
+app.include_router(workflow.router)
 
-# Home API
+
+# Home endpoint
 
 @app.get("/", tags=["General"])
 def home():
@@ -65,7 +80,7 @@ def home():
     }
 
 
-# Backend Health Check
+# Backend health check
 
 @app.get("/health", tags=["Health Check"])
 def health_check():
@@ -76,9 +91,12 @@ def health_check():
     }
 
 
-# PostgreSQL Health Check
+# PostgreSQL health check
 
-@app.get("/health/database", tags=["Health Check"])
+@app.get(
+    "/health/database",
+    tags=["Health Check"]
+)
 def database_health():
 
     try:
@@ -103,9 +121,12 @@ def database_health():
         )
 
 
-# Redis Health Check
+# Redis health check
 
-@app.get("/health/redis", tags=["Health Check"])
+@app.get(
+    "/health/redis",
+    tags=["Health Check"]
+)
 def redis_health():
 
     if check_redis_connection():
