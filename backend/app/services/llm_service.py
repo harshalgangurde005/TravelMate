@@ -6,7 +6,7 @@ from google.genai import types
 from google.genai import errors
 
 from app.config import settings
-from app.prompts.travel_prompts import SYSTEM_PROMPT
+from app.prompts.agent_prompts import SYSTEM_PROMPT
 
 
 # Configure logger

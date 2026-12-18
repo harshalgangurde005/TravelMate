@@ -3,7 +3,7 @@ import logging
 
 from app.rag.retriever import retrieve_context
 from app.services.llm_service import generate_response
-from app.prompts.rag_prompts import RAG_PROMPT
+from app.prompts.agent_prompts import RAG_PROMPT
 
 
 logger = logging.getLogger(__name__)

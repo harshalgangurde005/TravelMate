@@ -29,9 +29,9 @@ from app.tools.travel_tools import (
     get_tool_by_name
 )
 
-from app.prompts.travel_prompts import SYSTEM_PROMPT
+from app.prompts.agent_prompts import SYSTEM_PROMPT
 
-from app.prompts.workflow_prompts import (
+from app.prompts.agent_prompts import (
     INTENT_DETECTION_PROMPT,
     REQUIREMENT_EXTRACTION_PROMPT,
     AGENT_WORKFLOW_PROMPT

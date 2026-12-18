@@ -15,7 +15,7 @@ from langchain_core.messages import (
 
 from app.config import settings
 
-from app.prompts.travel_prompts import (
+from app.prompts.agent_prompts import (
     SYSTEM_PROMPT
 )
 

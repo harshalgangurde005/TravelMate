@@ -15,7 +15,7 @@ from app.ai_schemas import (
     AIResponse
 )
 
-from app.prompts.travel_prompts import (
+from app.prompts.agent_prompts import (
     CHAT_PROMPT,
     DESTINATION_PROMPT,
     RESEARCH_PROMPT,
