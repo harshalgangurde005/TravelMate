@@ -27,7 +27,7 @@ from app.services.workflow_memory_service import (
     clear_workflow_memory
 )
 
-from app.workflow_schemas import (
+from app.schemas import (
     WorkflowChatRequest,
     WorkflowChatResponse,
     WorkflowSessionResponse,

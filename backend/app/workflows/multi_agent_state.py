@@ -18,7 +18,7 @@ from app.workflows.state import (
     update_requirements
 )
 
-from app.workflows.multi_agent_schemas import (
+from app.workflows.schemas import (
     AgentName,
     AgentResult
 )

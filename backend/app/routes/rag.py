@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from app.dependencies import get_current_user
 
-from app.rag_schemas import (
+from app.schemas import (
     RAGRequest,
     RAGResponse,
     RAGSearchResponse,

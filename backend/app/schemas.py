@@ -1,4 +1,7 @@
 
+# ============================================================
+# app/schemas.py
+# ============================================================
 
 from datetime import datetime, date, time
 from typing import Literal
@@ -438,3 +441,365 @@ class TripDetailResponse(TripResponse):
     itineraries: list[ItineraryResponse] = Field(
         default_factory=list
     )
+
+
+# ============================================================
+# app/ai_schemas.py
+# ============================================================
+
+from datetime import date
+from typing import Literal
+
+from pydantic import BaseModel, Field, ConfigDict
+
+
+# Common configuration
+class AIRequest(BaseModel):
+
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        extra="forbid"
+    )
+
+
+# 1. Chatbot request
+class ChatRequest(AIRequest):
+
+    message: str = Field(
+        min_length=1,
+        max_length=2000
+    )
+
+
+# 2. Destination recommendation request
+class RecommendationRequest(AIRequest):
+
+    origin: str = Field(min_length=2, max_length=100)
+
+    month: Literal[
+        "January", "February", "March",
+        "April", "May", "June",
+        "July", "August", "September",
+        "October", "November", "December"
+    ]
+
+    days: int = Field(ge=1, le=30)
+
+    budget: int = Field(gt=0)
+
+    travelers: int = Field(ge=1, le=50)
+
+    interests: str = Field(
+        default="General sightseeing",
+        min_length=1,
+        max_length=500
+    )
+
+
+# 3. Destination research request
+class ResearchRequest(AIRequest):
+
+    destination: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    month: Literal[
+        "January", "February", "March",
+        "April", "May", "June",
+        "July", "August", "September",
+        "October", "November", "December"
+    ]
+
+
+# 4. Personalized itinerary request
+class AIItineraryRequest(AIRequest):
+
+    origin: str = Field(min_length=2, max_length=100)
+
+    destination: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    days: int = Field(ge=1, le=30)
+
+    travelers: int = Field(ge=1, le=50)
+
+    budget: int = Field(gt=0)
+
+    interests: str = Field(
+        default="General sightseeing",
+        min_length=1,
+        max_length=500
+    )
+
+    travel_mode: Literal[
+        "Train",
+        "Flight",
+        "Bus",
+        "Car",
+        "Any"
+    ] = "Any"
+
+
+# 5. Destination comparison request
+class ComparisonRequest(AIRequest):
+
+    destination_one: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    destination_two: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    month: Literal[
+        "January", "February", "March",
+        "April", "May", "June",
+        "July", "August", "September",
+        "October", "November", "December"
+    ]
+
+    days: int = Field(ge=1, le=30)
+
+    budget: int = Field(gt=0)
+
+    travelers: int = Field(ge=1, le=50)
+
+
+# 6. Booking assistance request
+class BookingAssistanceRequest(AIRequest):
+
+    booking_type: Literal[
+        "Hotel",
+        "Flight",
+        "Train",
+        "Bus"
+    ]
+
+    origin: str = Field(min_length=2, max_length=100)
+
+    destination: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    travel_date: date
+
+    travelers: int = Field(ge=1, le=50)
+
+    budget: int = Field(gt=0)
+
+
+# Common AI response
+class AIResponse(BaseModel):
+
+    success: bool = True
+
+    feature: str
+
+    response: str
+
+
+# ============================================================
+# app/rag_schemas.py
+# ============================================================
+
+from pydantic import BaseModel, Field, ConfigDict
+
+
+class RAGRequest(BaseModel):
+
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        extra="forbid"
+    )
+
+    question: str = Field(
+        min_length=1,
+        max_length=2000
+    )
+
+    top_k: int | None = Field(
+        default=None,
+        ge=1,
+        le=20
+    )
+
+
+class RAGSource(BaseModel):
+
+    title: str
+    source: str
+
+
+class RAGResponse(BaseModel):
+
+    success: bool
+    question: str
+    response: str
+    sources: list[RAGSource]
+    total_documents: int
+
+
+class RAGSearchResponse(BaseModel):
+
+    query: str
+    context: str
+    sources: list[RAGSource]
+    total_documents: int
+
+
+class RAGHealthResponse(BaseModel):
+
+    status: str
+    index_name: str
+    total_vectors: int
+    dimensions: int
+    embedding_model: str
+
+
+# ============================================================
+# app/workflow_schemas.py
+# ============================================================
+
+from uuid import UUID
+
+from pydantic import (
+    BaseModel,
+    Field,
+    ConfigDict
+)
+
+
+# Base request configuration
+
+class WorkflowBaseRequest(BaseModel):
+
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        extra="forbid"
+    )
+
+
+# Chat request
+
+class WorkflowChatRequest(WorkflowBaseRequest):
+
+    question: str = Field(
+        min_length=1,
+        max_length=2000
+    )
+
+    session_id: UUID | None = None
+
+
+# Travel requirements
+
+class TravelRequirementsResponse(BaseModel):
+
+    origin: str | None = None
+    destination: str | None = None
+
+    start_date: str | None = None
+    end_date: str | None = None
+
+    month: str | None = None
+
+    days: int | None = None
+    travelers: int | None = None
+    budget: float | None = None
+
+    interests: list[str] = Field(
+        default_factory=list
+    )
+
+    travel_mode: str | None = None
+
+
+# Workflow chat response
+
+class WorkflowChatResponse(BaseModel):
+
+    success: bool
+
+    session_id: UUID
+
+    question: str
+    intent: str
+
+    requirements: TravelRequirementsResponse
+
+    response: str
+
+    tools_used: list[str]
+
+    iterations: int | None = None
+
+    memory_loaded: bool
+    memory_saved: bool
+
+    status: str
+
+    error: str | None = None
+
+
+# Conversation message
+
+class WorkflowMessage(BaseModel):
+
+    role: str
+    content: str
+
+
+# Session response
+
+class WorkflowSessionResponse(BaseModel):
+
+    session_id: UUID
+
+    requirements: TravelRequirementsResponse
+
+    intent: str
+
+    history: list[WorkflowMessage]
+
+    status: str
+
+    updated_at: str
+
+
+# Delete session response
+
+class WorkflowDeleteResponse(BaseModel):
+
+    success: bool
+    message: str
+
+
+# Workflow configuration response
+
+class WorkflowInfoResponse(BaseModel):
+
+    name: str
+    framework: str
+
+    nodes: list[str]
+
+    max_agent_iterations: int
+    recursion_limit: int
+
+    memory_enabled: bool
+    memory_backend: str
+
+
+# Health check response
+
+class WorkflowHealthResponse(BaseModel):
+
+    status: str
+    graph: str
+    redis: str

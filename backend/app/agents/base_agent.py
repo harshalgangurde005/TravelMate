@@ -24,7 +24,7 @@ from app.tools.travel_tools import (
     get_tool_by_name
 )
 
-from app.workflows.multi_agent_schemas import (
+from app.workflows.schemas import (
     AgentName,
     AgentResult,
     AgentSource

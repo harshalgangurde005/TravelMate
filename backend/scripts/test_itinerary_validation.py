@@ -7,7 +7,7 @@ from app.workflows.multi_agent_state import (
     create_multi_agent_state
 )
 
-from app.workflows.multi_agent_schemas import (
+from app.workflows.schemas import (
     StructuredItinerary,
     ItineraryDay,
     ItineraryActivity

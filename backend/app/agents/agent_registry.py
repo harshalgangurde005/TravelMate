@@ -13,7 +13,7 @@ from app.agents.budget_agent import BudgetAgent
 
 from app.workflows.multi_agent_state import MultiAgentState
 
-from app.workflows.multi_agent_schemas import AgentResult
+from app.workflows.schemas import AgentResult
 
 
 # Register all specialized agent classes

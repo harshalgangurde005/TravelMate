@@ -17,7 +17,7 @@ from app.prompts.agent_prompts import (
     get_agent_prompt
 )
 
-from app.workflows.multi_agent_schemas import (
+from app.workflows.schemas import (
     SupervisorDecision
 )
 

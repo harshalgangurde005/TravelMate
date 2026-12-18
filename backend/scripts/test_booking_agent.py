@@ -5,7 +5,7 @@ from app.agents.booking_agent import (
     BookingAgent
 )
 
-from app.workflows.multi_agent_schemas import (
+from app.workflows.schemas import (
     BookingRequirements
 )
 

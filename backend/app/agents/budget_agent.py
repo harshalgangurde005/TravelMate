@@ -20,7 +20,7 @@ from app.workflows.multi_agent_state import (
     MultiAgentState
 )
 
-from app.workflows.multi_agent_schemas import (
+from app.workflows.schemas import (
     AgentResult,
     BudgetRequirements,
     BudgetBreakdown
