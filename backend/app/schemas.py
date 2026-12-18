@@ -998,3 +998,423 @@ class MultiAgentInfoResponse(BaseModel):
     memory_enabled: bool
 
     memory_backend: str
+
+# ==================================================
+# TRAVEL SEARCH SCHEMAS
+# ==================================================
+
+from datetime import date, datetime, timezone
+from typing import Literal
+from pydantic import BaseModel, Field, ConfigDict, model_validator
+
+
+class TravelSearchBase(BaseModel):
+
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        extra="forbid",
+        allow_inf_nan=False
+    )
+
+
+class TravelSearchResponse(TravelSearchBase):
+
+    success: bool = True
+
+    provider: str
+
+    data_source: Literal["demo", "live"]
+
+    currency: Literal["INR"] = "INR"
+
+    total_results: int = Field(ge=0)
+
+    cached: bool = False
+
+    searched_at: datetime = Field(
+        default_factory=lambda: datetime.now(timezone.utc)
+    )
+
+    disclaimer: str
+
+# ==================================================
+# HOTEL SEARCH
+# ==================================================
+
+
+class HotelSearchRequest(TravelSearchBase):
+
+    destination: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    check_in: date
+
+    check_out: date
+
+    guests: int = Field(
+        default=1,
+        ge=1,
+        le=20
+    )
+
+    rooms: int = Field(
+        default=1,
+        ge=1,
+        le=10
+    )
+
+    max_price_per_night: float | None = Field(
+        default=None,
+        gt=0
+    )
+
+    min_rating: float | None = Field(
+        default=None,
+        ge=0,
+        le=5
+    )
+
+    amenities: list[str] = Field(
+        default_factory=list
+    )
+
+    sort_by: Literal[
+        "price_low",
+        "price_high",
+        "rating"
+    ] = "price_low"
+
+    limit: int = Field(
+        default=10,
+        ge=1,
+        le=50
+    )
+
+    @model_validator(mode="after")
+    def validate_hotel_search(self):
+
+        if self.check_in < date.today():
+            raise ValueError(
+                "Check-in date cannot be in the past"
+            )
+
+        if self.check_out <= self.check_in:
+            raise ValueError(
+                "Check-out must be after check-in"
+            )
+
+        return self
+
+
+class HotelSearchResult(TravelSearchBase):
+
+    hotel_id: str
+
+    name: str
+
+    destination: str
+
+    address: str
+
+    description: str = ""
+
+    rating: float | None = Field(
+        default=None,
+        ge=0,
+        le=5
+    )
+
+    price_per_room_per_night: float = Field(ge=0)
+
+    total_price: float = Field(ge=0)
+
+    room_type: str
+
+    rooms: int = Field(ge=1)
+
+    nights: int = Field(ge=1)
+
+    amenities: list[str] = Field(
+        default_factory=list
+    )
+
+    latitude: float | None = Field(
+        default=None,
+        ge=-90,
+        le=90
+    )
+
+    longitude: float | None = Field(
+        default=None,
+        ge=-180,
+        le=180
+    )
+
+    image_url: str | None = None
+
+    availability: Literal[
+        "available",
+        "unavailable",
+        "unknown"
+    ] = "unknown"
+
+
+class HotelSearchResponse(TravelSearchResponse):
+
+    destination: str
+
+    check_in: date
+
+    check_out: date
+
+    results: list[HotelSearchResult] = Field(
+        default_factory=list
+    )
+
+# ==================================================
+# FLIGHT SEARCH
+# ==================================================
+
+
+class FlightSearchRequest(TravelSearchBase):
+
+    origin: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    destination: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    departure_date: date
+
+    passengers: int = Field(
+        default=1,
+        ge=1,
+        le=9
+    )
+
+    travel_class: Literal[
+        "economy",
+        "premium_economy",
+        "business",
+        "first"
+    ] = "economy"
+
+    max_price_per_person: float | None = Field(
+        default=None,
+        gt=0
+    )
+
+    nonstop_only: bool = False
+
+    sort_by: Literal[
+        "price_low",
+        "price_high",
+        "duration"
+    ] = "price_low"
+
+    limit: int = Field(
+        default=10,
+        ge=1,
+        le=50
+    )
+
+    @model_validator(mode="after")
+    def validate_flight_search(self):
+
+        if self.origin.casefold() == self.destination.casefold():
+            raise ValueError(
+                "Origin and destination must be different"
+            )
+
+        if self.departure_date < date.today():
+            raise ValueError(
+                "Departure date cannot be in the past"
+            )
+
+        return self
+
+
+class FlightSearchResult(TravelSearchBase):
+
+    flight_id: str
+
+    airline: str
+
+    flight_number: str
+
+    origin: str
+
+    destination: str
+
+    origin_airport: str
+
+    destination_airport: str
+
+    departure_time: datetime
+
+    arrival_time: datetime
+
+    duration_minutes: int = Field(gt=0)
+
+    stops: int = Field(ge=0)
+
+    travel_class: str
+
+    price_per_person: float = Field(ge=0)
+
+    passengers: int = Field(ge=1)
+
+    total_price: float = Field(ge=0)
+
+    baggage: str | None = None
+
+    availability: Literal[
+        "available",
+        "unavailable",
+        "unknown"
+    ] = "unknown"
+
+
+class FlightSearchResponse(TravelSearchResponse):
+
+    origin: str
+
+    destination: str
+
+    departure_date: date
+
+    results: list[FlightSearchResult] = Field(
+        default_factory=list
+    )
+
+
+    # ==================================================
+# TRAIN SEARCH
+# ==================================================
+
+
+class TrainSearchRequest(TravelSearchBase):
+
+    origin: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    destination: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    travel_date: date
+
+    passengers: int = Field(
+        default=1,
+        ge=1,
+        le=6
+    )
+
+    travel_class: Literal[
+        "SL",
+        "3A",
+        "2A",
+        "1A",
+        "CC",
+        "EC",
+        "2S",
+        "3E"
+    ] = "SL"
+
+    max_price_per_person: float | None = Field(
+        default=None,
+        gt=0
+    )
+
+    sort_by: Literal[
+        "price_low",
+        "price_high",
+        "duration"
+    ] = "price_low"
+
+    limit: int = Field(
+        default=10,
+        ge=1,
+        le=50
+    )
+
+    @model_validator(mode="after")
+    def validate_train_search(self):
+
+        if self.origin.casefold() == self.destination.casefold():
+            raise ValueError(
+                "Origin and destination must be different"
+            )
+
+        if self.travel_date < date.today():
+            raise ValueError(
+                "Travel date cannot be in the past"
+            )
+
+        return self
+
+
+class TrainSearchResult(TravelSearchBase):
+
+    train_id: str
+
+    train_number: str
+
+    train_name: str
+
+    origin: str
+
+    destination: str
+
+    origin_station: str
+
+    destination_station: str
+
+    departure_time: datetime
+
+    arrival_time: datetime
+
+    duration_minutes: int = Field(gt=0)
+
+    travel_class: str
+
+    price_per_person: float = Field(ge=0)
+
+    passengers: int = Field(ge=1)
+
+    total_price: float = Field(ge=0)
+
+    available_seats: int | None = Field(
+        default=None,
+        ge=0
+    )
+
+    availability: Literal[
+        "available",
+        "unavailable",
+        "waitlist",
+        "rac",
+        "unknown"
+    ] = "unknown"
+
+
+class TrainSearchResponse(TravelSearchResponse):
+
+    origin: str
+
+    destination: str
+
+    travel_date: date
+
+    results: list[TrainSearchResult] = Field(
+        default_factory=list
+    )
