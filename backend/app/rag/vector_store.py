@@ -9,8 +9,8 @@ from langchain_community.vectorstores import FAISS
 
 from app.config import settings
 from app.rag.document_loader import load_documents
-from app.rag.text_splitter import split_documents
-from app.rag.embeddings import get_embedding_model
+from app.rag.document_loader import split_documents
+from app.rag.document_loader import get_embedding_model
 
 
 logger = logging.getLogger(__name__)
