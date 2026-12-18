@@ -1,6 +1,9 @@
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
+from typing import Literal
+from pydantic import Field, SecretStr
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -62,6 +65,56 @@ class Settings(BaseSettings):
     FAISS_INDEX_NAME: str = "travelmate_index"
     RAG_TOP_K: int = 4
     #RAG_TOP_K represents the default number of relevant chunks retrieved for a user query.
+
+        # ==================================================
+    # TRAVEL SEARCH SETTINGS
+    # ==================================================
+
+    HOTEL_SEARCH_MODE: Literal["demo", "live"] = "demo"
+
+    FLIGHT_SEARCH_MODE: Literal["demo", "live"] = "demo"
+
+    TRAIN_SEARCH_MODE: Literal["demo", "live"] = "demo"
+
+    TRAVEL_SEARCH_CURRENCY: Literal["INR"] = "INR"
+
+    TRAVEL_SEARCH_TIMEOUT: int = Field(
+        default=30,
+        ge=1,
+        le=120
+    )
+
+    TRAVEL_SEARCH_CACHE_TTL: int = Field(
+        default=300,
+        ge=0,
+        le=3600
+    )
+
+    # Hotel API
+
+    HOTEL_API_PROVIDER: str = "none"
+
+    HOTEL_API_BASE_URL: str = ""
+
+    HOTEL_API_KEY: SecretStr = SecretStr("")
+
+    # Flight API
+
+    FLIGHT_API_PROVIDER: str = "none"
+
+    FLIGHT_API_BASE_URL: str = ""
+
+    FLIGHT_API_KEY: SecretStr = SecretStr("")
+
+    FLIGHT_API_SECRET: SecretStr = SecretStr("")
+
+    # Train API
+
+    TRAIN_API_PROVIDER: str = "none"
+
+    TRAIN_API_BASE_URL: str = ""
+
+    TRAIN_API_KEY: SecretStr = SecretStr("")
 
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
