@@ -254,3 +254,197 @@ def workflow_health():
         "graph": "ready",
         "redis": "connected"
     }
+
+
+# ==================================================
+# MULTI-AGENT WORKFLOW API ENDPOINTS
+# ==================================================
+
+from app.schemas import (
+    MultiAgentChatRequest,
+    MultiAgentChatResponse,
+    MultiAgentSessionResponse,
+    MultiAgentInfoResponse
+)
+
+from app.services.workflow_service import (
+    run_multi_agent_workflow,
+    get_multi_agent_workflow_info,
+    MultiAgentSessionNotFoundError
+)
+
+from app.services.memory_service import (
+    load_multi_agent_memory,
+    clear_multi_agent_memory
+)
+
+# --------------------------------------------------
+# 1. Multi-Agent Chat API
+# --------------------------------------------------
+
+@router.post(
+    "/multi-agent/chat",
+    response_model=MultiAgentChatResponse,
+    tags=["Multi-Agent Workflow"]
+)
+def multi_agent_chat(
+    request: MultiAgentChatRequest,
+    current_user: User = Depends(get_current_user)
+):
+
+    # Verify Redis connection
+
+    if not check_redis_connection():
+
+        raise HTTPException(
+            status_code=503,
+            detail="Redis service is unavailable"
+        )
+
+    # Execute multi-agent workflow
+
+    try:
+
+        result = run_multi_agent_workflow(
+            user_id=current_user.id,
+            question=request.question,
+            session_id=(
+                str(request.session_id)
+                if request.session_id
+                else None
+            )
+        )
+
+    except MultiAgentSessionNotFoundError:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Multi-agent session not found"
+        )
+
+    except ValueError:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid workflow request"
+        )
+
+    except Exception:
+
+        logger.exception(
+            "Multi-agent API execution failed"
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Internal workflow error"
+        )
+
+    # Check workflow result
+
+    if not result["success"]:
+
+        raise HTTPException(
+            status_code=503,
+            detail="Multi-agent workflow could not complete"
+        )
+
+    return result
+
+# --------------------------------------------------
+# 2. Get Multi-Agent Session
+# --------------------------------------------------
+
+@router.get(
+    "/multi-agent/session/{session_id}",
+    response_model=MultiAgentSessionResponse,
+    tags=["Multi-Agent Workflow"]
+)
+def get_multi_agent_session(
+    session_id: UUID,
+    current_user: User = Depends(get_current_user)
+):
+
+    if not check_redis_connection():
+
+        raise HTTPException(
+            status_code=503,
+            detail="Redis service is unavailable"
+        )
+
+    memory = load_multi_agent_memory(
+        user_id=current_user.id,
+        session_id=str(session_id)
+    )
+
+    if memory is None:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Multi-agent session not found"
+        )
+
+    return memory
+
+# --------------------------------------------------
+# 3. Delete Multi-Agent Session
+# --------------------------------------------------
+
+@router.delete(
+    "/multi-agent/session/{session_id}",
+    response_model=WorkflowDeleteResponse,
+    tags=["Multi-Agent Workflow"]
+)
+def delete_multi_agent_session(
+    session_id: UUID,
+    current_user: User = Depends(get_current_user)
+):
+
+    if not check_redis_connection():
+
+        raise HTTPException(
+            status_code=503,
+            detail="Redis service is unavailable"
+        )
+
+    memory = load_multi_agent_memory(
+        user_id=current_user.id,
+        session_id=str(session_id)
+    )
+
+    if memory is None:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Multi-agent session not found"
+        )
+
+    deleted = clear_multi_agent_memory(
+        user_id=current_user.id,
+        session_id=str(session_id)
+    )
+
+    if not deleted:
+
+        raise HTTPException(
+            status_code=503,
+            detail="Unable to delete session"
+        )
+
+    return {
+        "success": True,
+        "message": "Multi-agent session deleted successfully"
+    }
+
+# --------------------------------------------------
+# 4. Multi-Agent Workflow Information
+# --------------------------------------------------
+
+@router.get(
+    "/multi-agent/info",
+    response_model=MultiAgentInfoResponse,
+    tags=["Multi-Agent Workflow"]
+)
+def multi_agent_workflow_info():
+
+    return get_multi_agent_workflow_info()

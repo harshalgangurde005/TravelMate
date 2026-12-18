@@ -803,3 +803,198 @@ class WorkflowHealthResponse(BaseModel):
     status: str
     graph: str
     redis: str
+
+
+# ==================================================
+# MULTI-AGENT WORKFLOW SCHEMAS
+# ==================================================
+
+from typing import Any
+
+
+# --------------------------------------------------
+# Multi-Agent Chat Request
+# --------------------------------------------------
+
+class MultiAgentChatRequest(WorkflowChatRequest):
+    pass
+
+
+# --------------------------------------------------
+# Agent Execution History
+# --------------------------------------------------
+
+class AgentExecutionResponse(BaseModel):
+
+    agent: str
+
+    task: str
+
+    status: Literal[
+        "pending",
+        "processing",
+        "completed",
+        "failed",
+        "needs_input"
+    ]
+
+    started_at: str
+
+    completed_at: str | None = None
+
+    error: str | None = None
+
+
+# --------------------------------------------------
+# Agent Source Information
+# --------------------------------------------------
+
+class MultiAgentSourceResponse(BaseModel):
+
+    title: str
+
+    source: str
+
+
+# --------------------------------------------------
+# Individual Agent Result
+# --------------------------------------------------
+
+class MultiAgentResultResponse(BaseModel):
+
+    agent: str
+
+    success: bool
+
+    status: Literal[
+        "pending",
+        "processing",
+        "completed",
+        "failed",
+        "needs_input"
+    ]
+
+    response: str
+
+    data: dict[str, Any] = Field(
+        default_factory=dict
+    )
+
+    tools_used: list[str] = Field(
+        default_factory=list
+    )
+
+    sources: list[MultiAgentSourceResponse] = Field(
+        default_factory=list
+    )
+
+    error: str | None = None
+
+
+# --------------------------------------------------
+# Multi-Agent Chat Response
+# --------------------------------------------------
+
+class MultiAgentChatResponse(BaseModel):
+
+    success: bool
+
+    session_id: UUID
+
+    question: str
+
+    intent: str
+
+    requirements: TravelRequirementsResponse
+
+    response: str
+
+    completed_agents: list[str] = Field(
+        default_factory=list
+    )
+
+    failed_agents: list[str] = Field(
+        default_factory=list
+    )
+
+    agent_results: dict[
+        str, MultiAgentResultResponse
+    ] = Field(default_factory=dict)
+
+    execution_history: list[
+        AgentExecutionResponse
+    ] = Field(default_factory=list)
+
+    agent_execution_count: int = Field(
+        default=0,
+        ge=0
+    )
+
+    tools_used: list[str] = Field(
+        default_factory=list
+    )
+
+    sources: list[MultiAgentSourceResponse] = Field(
+        default_factory=list
+    )
+
+    memory_loaded: bool = False
+
+    memory_saved: bool = False
+
+    status: Literal[
+        "pending",
+        "processing",
+        "completed",
+        "failed",
+        "needs_input"
+    ]
+
+    error: str | None = None
+
+
+# --------------------------------------------------
+# Multi-Agent Session Response
+# --------------------------------------------------
+
+class MultiAgentSessionResponse(WorkflowSessionResponse):
+
+    completed_agents: list[str] = Field(
+        default_factory=list
+    )
+
+    failed_agents: list[str] = Field(
+        default_factory=list
+    )
+
+    agent_execution_count: int = Field(
+        default=0,
+        ge=0
+    )
+
+
+# --------------------------------------------------
+# Multi-Agent Information Response
+# --------------------------------------------------
+
+class MultiAgentInfoResponse(BaseModel):
+
+    name: str
+
+    framework: str
+
+    supervisor: str
+
+    available_agents: list[str]
+
+    total_agents: int
+
+    nodes: list[str]
+
+    max_agent_executions: int
+
+    recursion_limit: int
+
+    memory_enabled: bool
+
+    memory_backend: str

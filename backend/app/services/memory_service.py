@@ -496,3 +496,220 @@ def clear_workflow_memory(
     )
 
     return delete_cache(key)
+
+
+
+# ==================================================
+# MULTI-AGENT WORKFLOW MEMORY
+# ==================================================
+
+
+# --------------------------------------------------
+# Generate Multi-Agent Redis Key
+# --------------------------------------------------
+
+def get_multi_agent_key(
+    user_id: int,
+    session_id: str
+):
+
+    if user_id <= 0:
+        raise ValueError("Invalid user ID")
+
+    session_id = str(UUID(str(session_id)))
+
+    return (
+        f"travelmate:multi_agent:"
+        f"{user_id}:{session_id}"
+    )
+
+
+# --------------------------------------------------
+# Load Multi-Agent Memory
+# --------------------------------------------------
+
+def load_multi_agent_memory(
+    user_id: int,
+    session_id: str
+):
+
+    key = get_multi_agent_key(
+        user_id,
+        session_id
+    )
+
+    memory = get_cache(key)
+
+    if not isinstance(memory, dict):
+        return None
+
+    if memory.get("user_id") != user_id:
+        return None
+
+    if memory.get("session_id") != str(
+        UUID(str(session_id))
+    ):
+        return None
+
+    return memory
+
+
+# --------------------------------------------------
+# Prepare Conversation History
+# --------------------------------------------------
+
+def prepare_multi_agent_history(state: dict):
+
+    history = []
+
+    for message in state.get("messages", []):
+
+        if isinstance(message, HumanMessage):
+
+            role = "user"
+
+        elif isinstance(message, AIMessage):
+
+            if message.tool_calls:
+                continue
+
+            role = "assistant"
+
+        else:
+            continue
+
+        if isinstance(message.content, str):
+
+            content = message.content.strip()
+
+            if content:
+
+                history.append({
+                    "role": role,
+                    "content": content
+                })
+
+    # Add the final workflow response
+
+    final_response = state.get("final_response")
+
+    if isinstance(final_response, str):
+
+        final_response = final_response.strip()
+
+        if final_response:
+
+            history.append({
+                "role": "assistant",
+                "content": final_response
+            })
+
+    # Limit stored conversation history
+
+    return history[-settings.CHAT_MAX_MESSAGES:]
+
+
+# --------------------------------------------------
+# Save Multi-Agent Memory
+# --------------------------------------------------
+
+def save_multi_agent_memory(state: dict):
+
+    user_id = state["user_id"]
+
+    session_id = str(
+        UUID(str(state["session_id"]))
+    )
+
+    key = get_multi_agent_key(
+        user_id,
+        session_id
+    )
+
+    memory = {
+        "user_id": user_id,
+
+        "session_id": session_id,
+
+        "requirements": state.get(
+            "requirements", {}
+        ),
+
+        "intent": state.get(
+            "intent", "unknown"
+        ),
+
+        "history": prepare_multi_agent_history(
+            state
+        ),
+
+        "completed_agents": state.get(
+            "completed_agents", []
+        ),
+
+        "failed_agents": state.get(
+            "failed_agents", []
+        ),
+
+        "agent_execution_count": state.get(
+            "agent_execution_count", 0
+        ),
+
+        "status": state.get(
+            "status", "pending"
+        ),
+
+        "updated_at": datetime.now(
+            timezone.utc
+        ).isoformat()
+    }
+
+    return set_cache(
+        key,
+        memory,
+        ttl=settings.AGENT_STATE_TTL
+    )
+
+
+# --------------------------------------------------
+# Delete Multi-Agent Memory
+# --------------------------------------------------
+
+def clear_multi_agent_memory(
+    user_id: int,
+    session_id: str
+):
+
+    key = get_multi_agent_key(
+        user_id,
+        session_id
+    )
+
+    return delete_cache(key)
+
+
+# --------------------------------------------------
+# Check Multi-Agent Session TTL
+# --------------------------------------------------
+
+def get_multi_agent_memory_ttl(
+    user_id: int,
+    session_id: str
+):
+
+    key = get_multi_agent_key(
+        user_id,
+        session_id
+    )
+
+    try:
+
+        return redis_client.ttl(key)
+
+    except RedisError:
+
+        logger.exception(
+            "Unable to retrieve multi-agent memory TTL"
+        )
+
+        return None
