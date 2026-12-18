@@ -116,6 +116,71 @@ class Settings(BaseSettings):
 
     TRAIN_API_KEY: SecretStr = SecretStr("")
 
+        # ==================================================
+    # TRAVEL SEARCH PROVIDER METHODS
+    # ==================================================
+
+    def get_travel_search_mode(
+        self,
+        search_type: str
+    ) -> str:
+
+        modes = {
+            "hotel": self.HOTEL_SEARCH_MODE,
+            "flight": self.FLIGHT_SEARCH_MODE,
+            "train": self.TRAIN_SEARCH_MODE
+        }
+
+        search_type = search_type.strip().lower()
+
+        if search_type not in modes:
+            raise ValueError(
+                f"Invalid search type: {search_type}"
+            )
+
+        return modes[search_type]
+
+
+    def is_travel_provider_configured(
+        self,
+        search_type: str
+    ) -> bool:
+
+        search_type = search_type.strip().lower()
+
+        providers = {
+            "hotel": (
+                self.HOTEL_API_PROVIDER,
+                self.HOTEL_API_BASE_URL,
+                self.HOTEL_API_KEY.get_secret_value()
+            ),
+
+            "flight": (
+                self.FLIGHT_API_PROVIDER,
+                self.FLIGHT_API_BASE_URL,
+                self.FLIGHT_API_KEY.get_secret_value()
+            ),
+
+            "train": (
+                self.TRAIN_API_PROVIDER,
+                self.TRAIN_API_BASE_URL,
+                self.TRAIN_API_KEY.get_secret_value()
+            )
+        }
+
+        if search_type not in providers:
+            raise ValueError(
+                f"Invalid search type: {search_type}"
+            )
+
+        provider, base_url, api_key = providers[search_type]
+
+        return (
+            provider.strip().lower() not in ("", "none")
+            and bool(base_url.strip())
+            and bool(api_key.strip())
+        )
+
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",
