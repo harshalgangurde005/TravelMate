@@ -19,7 +19,7 @@ from app.workflows.schemas import (
     RequirementResult
 )
 
-from app.services.langchain_service import (
+from app.services.ai_service import (
     get_langchain_model,
     extract_response_text
 )

@@ -24,7 +24,7 @@ from app.prompts.agent_prompts import (
     BOOKING_PROMPT
 )
 
-from app.services.llm_service import (
+from app.services.ai_service import (
     generate_response,
     LLMUnavailableError
 )

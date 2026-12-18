@@ -22,7 +22,7 @@ from app.services.workflow_service import (
     get_workflow_info
 )
 
-from app.services.workflow_memory_service import (
+from app.services.memory_service import (
     load_workflow_memory,
     clear_workflow_memory
 )

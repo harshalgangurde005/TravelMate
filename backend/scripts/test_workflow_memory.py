@@ -3,7 +3,7 @@ from app.services.workflow_service import (
     run_travel_workflow
 )
 
-from app.services.workflow_memory_service import (
+from app.services.memory_service import (
     load_workflow_memory,
     clear_workflow_memory
 )

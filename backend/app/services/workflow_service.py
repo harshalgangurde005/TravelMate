@@ -11,7 +11,7 @@ from app.workflows.graph import get_travel_workflow
 
 from app.workflows.routing import MAX_AGENT_ITERATIONS
 
-from app.services.workflow_memory_service import (
+from app.services.memory_service import (
     validate_session_id,
     load_workflow_memory,
     save_workflow_memory,

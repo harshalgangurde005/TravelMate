@@ -13,7 +13,7 @@ from app.schemas import (
 )
 
 from app.services.rag_service import generate_rag_response
-from app.services.llm_service import LLMUnavailableError
+from app.services.ai_service import LLMUnavailableError
 from app.rag.retriever import retrieve_context
 from app.rag.vector_store import get_vector_store_info
 

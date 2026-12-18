@@ -11,7 +11,7 @@ from langchain_core.messages import (
     ToolMessage
 )
 
-from app.services.langchain_service import (
+from app.services.ai_service import (
     get_langchain_model,
     extract_response_text
 )

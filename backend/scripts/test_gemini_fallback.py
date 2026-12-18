@@ -1,7 +1,7 @@
 
 from unittest.mock import Mock
 
-from app.services.langchain_service import (
+from app.services.ai_service import (
     FallbackGeminiModel
 )
 

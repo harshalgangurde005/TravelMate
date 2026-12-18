@@ -9,7 +9,7 @@ from langchain_core.messages import (
 
 from app.agents.base_agent import BaseAgent
 
-from app.services.langchain_service import (
+from app.services.ai_service import (
     get_langchain_model
 )
 
