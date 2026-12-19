@@ -13,6 +13,10 @@ from app.database import engine
 
 from app.redis_client import check_redis_connection
 
+from app.routes import bookings
+
+from app.routes import chat
+
 from app.routes import (
     auth,
     users,
@@ -75,6 +79,9 @@ app.include_router(flights.router)
 
 app.include_router(trains.router)
 
+app.include_router(bookings.router)
+
+app.include_router(chat.router)
 
 # Home endpoint
 
