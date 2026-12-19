@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     DB_NAME: str
     DB_USER: str
     DB_PASSWORD: str
+    
+    DB_SSL_MODE: str = "prefer"
+
 
     # JWT Configuration
     SECRET_KEY: str
@@ -191,14 +194,15 @@ class Settings(BaseSettings):
     def DATABASE_URL(self) -> URL:
 
         return URL.create(
-            drivername="postgresql+psycopg2",
-            username=self.DB_USER,
-            password=self.DB_PASSWORD,
-            host=self.DB_HOST,
-            port=self.DB_PORT,
-            database=self.DB_NAME
-
-        )
-
+        drivername="postgresql+psycopg2",
+        username=self.DB_USER,
+        password=self.DB_PASSWORD,
+        host=self.DB_HOST,
+        port=self.DB_PORT,
+        database=self.DB_NAME,
+        query={
+            "sslmode": self.DB_SSL_MODE
+        }
+    )
 settings = Settings()
 
