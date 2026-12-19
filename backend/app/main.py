@@ -7,6 +7,8 @@ from sqlalchemy import text
 
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.routes import hotels, flights, trains
+
 from app.database import engine
 
 from app.redis_client import check_redis_connection
@@ -66,6 +68,12 @@ app.include_router(ai.router)
 app.include_router(rag.router)
 
 app.include_router(workflow.router)
+
+app.include_router(hotels.router)
+
+app.include_router(flights.router)
+
+app.include_router(trains.router)
 
 
 # Home endpoint
