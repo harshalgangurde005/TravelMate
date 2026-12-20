@@ -1,0 +1,171 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Find Flights | TravelMate AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body data-search-type="flight">
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="brand">
+                <i data-lucide="compass"></i>
+                TravelMate<span>AI</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="planner.html">AI Planner</a>
+                <a href="trips.html">My Trips</a>
+                <a href="bookings.html">Bookings</a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <a href="login.html" class="btn btn-outline">
+                    Log in
+                </a>
+
+            </div>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation">
+
+                <i data-lucide="menu"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <section id="searchHero" class="travel-search-hero">
+    </section>
+
+    <main class="container section">
+
+        <nav class="travel-tabs">
+
+            <a href="hotels.html" data-tab="hotel">
+                <i data-lucide="hotel"></i>
+                Hotels
+            </a>
+
+            <a href="flights.html" data-tab="flight">
+                <i data-lucide="plane"></i>
+                Flights
+            </a>
+
+            <a href="trains.html" data-tab="train">
+                <i data-lucide="train-front"></i>
+                Trains
+            </a>
+
+        </nav>
+
+        <div class="demo-notice">
+
+            <i data-lucide="info"></i>
+
+            This module uses demonstration travel data.
+            Prices and availability are not live.
+            No real reservations or payments are made.
+
+        </div>
+
+        <section class="card travel-search-panel">
+
+            <h2 id="searchTitle">Search</h2>
+
+            <form id="travelSearchForm">
+
+                <div id="searchFields"
+                     class="travel-search-grid">
+                </div>
+
+                <button type="submit"
+                        id="searchButton"
+                        class="btn btn-primary"
+                        disabled>
+
+                    <i data-lucide="search"></i>
+
+                    Search
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">TRAVEL OPTIONS</span>
+
+                    <h2>Search Results</h2>
+
+                    <p id="searchCount"></p>
+
+                </div>
+
+            </div>
+
+            <div id="searchStatus"
+                 class="status-message"
+                 role="status">
+
+                Enter your travel details to find options.
+
+            </div>
+
+            <div id="searchResults"
+                 class="travel-results">
+            </div>
+
+        </section>
+
+    </main>
+
+    <a href="chatbot.html"
+       class="floating-chat"
+       aria-label="AI assistant">
+
+        <i data-lucide="message-circle"></i>
+
+    </a>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+
+</body>
+
+</html>
+
