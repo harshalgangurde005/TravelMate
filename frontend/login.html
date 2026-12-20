@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | TravelMate AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <main class="auth-layout">
+
+        <!-- Left Image Section -->
+
+        <section class="auth-image login-image">
+
+            <a href="index.html" class="brand auth-brand">
+
+                <i data-lucide="compass"></i>
+
+                TravelMate<span>AI</span>
+
+            </a>
+
+            <div class="auth-image-content">
+
+                <h1>
+                    Your next adventure starts here.
+                </h1>
+
+                <p>
+                    Discover destinations, plan smarter
+                    and create unforgettable memories.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Login Form Section -->
+
+        <section class="auth-form-section">
+
+            <div class="auth-form-container">
+
+                <a href="index.html" class="back-link">
+
+                    <i data-lucide="arrow-left"></i>
+
+                    Back to home
+
+                </a>
+
+                <div class="auth-heading">
+
+                    <span class="eyebrow">WELCOME BACK</span>
+
+                    <h2>Log in to TravelMate</h2>
+
+                    <p>
+                        Continue your journey with TravelMate AI.
+                    </p>
+
+                </div>
+
+                <div id="authMessage"
+                     class="auth-message"
+                     role="status"
+                     hidden>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email address
+                        </label>
+
+                        <input type="email"
+                               id="email"
+                               class="form-control"
+                               placeholder="Enter your email"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input type="password"
+                                   id="password"
+                                   class="form-control"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    data-target="password"
+                                    aria-label="Show password">
+
+                                <i data-lucide="eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            id="submitButton"
+                            class="btn btn-primary btn-full">
+
+                        Log in
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+
+                    Don't have an account?
+
+                    <a href="register.html">
+                        Create an account
+                    </a>
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>

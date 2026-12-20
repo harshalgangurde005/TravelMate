@@ -1,0 +1,191 @@
+
+/* Tablet Screens */
+
+@media (max-width: 1050px) {
+
+    .nav-links,
+    .nav-actions {
+        gap: 12px;
+    }
+
+    .service-grid,
+    .destination-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ai-banner {
+        gap: 30px;
+        padding: 35px;
+    }
+
+}
+
+/* Mobile Navigation */
+
+@media (max-width: 850px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-actions {
+        display: none;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        box-shadow: var(--shadow);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .mobile-auth {
+        display: block;
+    }
+
+    .ai-banner {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* Desktop Mobile-Only Links */
+
+@media (min-width: 851px) {
+
+    .mobile-auth {
+        display: none;
+    }
+
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 550px) {
+
+    .section {
+        padding: 40px 0;
+    }
+
+    .nav-container {
+        min-height: 65px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    .hero {
+        min-height: 540px;
+    }
+
+    .hero-content {
+        padding: 50px 0;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-search {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .hero-search input {
+        flex: 1;
+    }
+
+    .hero-search .btn {
+        width: 100%;
+    }
+
+    .service-grid,
+    .destination-grid {
+        gap: 12px;
+    }
+
+    .service-card {
+        padding: 16px;
+    }
+
+    .service-card h3 {
+        font-size: 15px;
+    }
+
+    .service-card p {
+        font-size: 12px;
+    }
+
+    .destination-card {
+        height: 240px;
+    }
+
+    .destination-info {
+        left: 14px;
+        bottom: 15px;
+    }
+
+    .destination-info h3 {
+        font-size: 22px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    .ai-banner {
+        padding: 24px;
+    }
+
+    .ai-content h2 {
+        font-size: 32px;
+    }
+
+    .ai-preview {
+        padding: 15px;
+    }
+
+    .footer-grid {
+        gap: 25px;
+    }
+
+    .footer-grid > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .floating-chat {
+        right: 16px;
+        bottom: 16px;
+        width: 52px;
+        height: 52px;
+    }
+
+}

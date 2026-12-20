@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TravelMate AI | Explore India</title>
+
+    <!-- CSS Files -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <!-- ==============================
+         Navigation Bar
+    =============================== -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="brand">
+
+                <i data-lucide="compass"></i>
+
+                TravelMate<span>AI</span>
+
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="index.html" class="active">Home</a>
+
+                <a href="explore.html">Explore</a>
+
+                <a href="planner.html">AI Planner</a>
+
+                <a href="trips.html">My Trips</a>
+
+                <a href="bookings.html">Bookings</a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <a href="login.html" class="btn btn-outline">
+                    Log in
+                </a>
+
+                <a href="register.html" class="btn btn-primary">
+                    Get Started
+                </a>
+
+            </div>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                <i data-lucide="menu"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==============================
+         Hero Section
+    =============================== -->
+
+    <section class="hero">
+
+        <div class="container hero-content">
+
+            <span class="hero-label">
+
+                <i data-lucide="sparkles"></i>
+
+                Your AI-powered travel companion
+
+            </span>
+
+            <h1>
+                Discover India.<br>
+                Travel your way.
+            </h1>
+
+            <p>
+                Explore breathtaking destinations, create personalized
+                itineraries and plan your next adventure with AI.
+            </p>
+
+            <!-- Destination Search -->
+
+            <form class="hero-search" id="destinationSearch">
+
+                <i data-lucide="map-pin"></i>
+
+                <input type="text"
+                       id="destinationInput"
+                       placeholder="Where do you want to go?"
+                       aria-label="Destination"
+                       required>
+
+                <button type="submit" class="btn btn-primary">
+
+                    Explore
+
+                    <i data-lucide="arrow-right"></i>
+
+                </button>
+
+            </form>
+
+            <!-- Popular Searches -->
+
+            <div class="popular-searches">
+
+                <span>Popular:</span>
+
+                <a href="explore.html?destination=Manali">
+                    Manali
+                </a>
+
+                <a href="explore.html?destination=Goa">
+                    Goa
+                </a>
+
+                <a href="explore.html?destination=Jaipur">
+                    Jaipur
+                </a>
+
+                <a href="explore.html?destination=Munnar">
+                    Munnar
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         Travel Services
+    =============================== -->
+
+    <section class="section services-section">
+
+        <div class="container">
+
+            <div class="service-grid">
+
+                <!-- AI Trip Planner -->
+
+                <a href="planner.html" class="service-card">
+
+                    <div class="service-icon">
+
+                        <i data-lucide="sparkles"></i>
+
+                    </div>
+
+                    <h3>AI Trip Planner</h3>
+
+                    <p>Personalized travel itineraries</p>
+
+                </a>
+
+
+                <!-- Hotels -->
+
+                <a href="hotels.html" class="service-card">
+
+                    <div class="service-icon">
+
+                        <i data-lucide="hotel"></i>
+
+                    </div>
+
+                    <h3>Hotels</h3>
+
+                    <p>Find your perfect stay</p>
+
+                </a>
+
+
+                <!-- Flights -->
+
+                <a href="flights.html" class="service-card">
+
+                    <div class="service-icon">
+
+                        <i data-lucide="plane"></i>
+
+                    </div>
+
+                    <h3>Flights</h3>
+
+                    <p>Compare flight options</p>
+
+                </a>
+
+
+                <!-- Trains -->
+
+                <a href="trains.html" class="service-card">
+
+                    <div class="service-icon">
+
+                        <i data-lucide="train-front"></i>
+
+                    </div>
+
+                    <h3>Trains</h3>
+
+                    <p>Explore railway journeys</p>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         Popular Destinations
+    =============================== -->
+
+    <section class="section destinations-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        EXPLORE INDIA
+                    </span>
+
+                    <h2>Popular destinations</h2>
+
+                    <p>
+                        Find inspiration for your next adventure.
+                    </p>
+
+                </div>
+
+                <a href="explore.html" class="btn btn-outline">
+
+                    View all destinations
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </a>
+
+            </div>
+
+            <div class="destination-grid">
+
+                <!-- Manali -->
+
+                <a href="explore.html?destination=Manali"
+                   class="destination-card">
+
+                    <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80"
+                         alt="Manali mountain landscape"
+                         loading="lazy">
+
+                    <span class="destination-tag">
+                        Adventure
+                    </span>
+
+                    <div class="destination-info">
+
+                        <h3>Manali</h3>
+
+                        <p>Himachal Pradesh</p>
+
+                    </div>
+
+                </a>
+
+
+                <!-- Goa -->
+
+                <a href="explore.html?destination=Goa"
+                   class="destination-card">
+
+                    <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80"
+                         alt="Goa tropical beach"
+                         loading="lazy">
+
+                    <span class="destination-tag">
+                        Beach
+                    </span>
+
+                    <div class="destination-info">
+
+                        <h3>Goa</h3>
+
+                        <p>Western India</p>
+
+                    </div>
+
+                </a>
+
+
+                <!-- Jaipur -->
+
+                <a href="explore.html?destination=Jaipur"
+                   class="destination-card">
+
+                    <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80"
+                         alt="Jaipur historic architecture"
+                         loading="lazy">
+
+                    <span class="destination-tag">
+                        Heritage
+                    </span>
+
+                    <div class="destination-info">
+
+                        <h3>Jaipur</h3>
+
+                        <p>Rajasthan</p>
+
+                    </div>
+
+                </a>
+
+
+                <!-- Munnar -->
+
+                <a href="explore.html?destination=Munnar"
+                   class="destination-card">
+
+                    <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=800&q=80"
+                         alt="Munnar green landscape"
+                         loading="lazy">
+
+                    <span class="destination-tag">
+                        Nature
+                    </span>
+
+                    <div class="destination-info">
+
+                        <h3>Munnar</h3>
+
+                        <p>Kerala</p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         AI Trip Planner Section
+    =============================== -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="ai-banner">
+
+                <div class="ai-content">
+
+                    <span class="eyebrow">
+                        POWERED BY ARTIFICIAL INTELLIGENCE
+                    </span>
+
+                    <h2>
+                        Your dream trip.<br>
+                        Planned by AI.
+                    </h2>
+
+                    <p>
+                        Tell us your budget, travel dates, interests
+                        and preferences. TravelMate AI helps create
+                        a personalized travel plan.
+                    </p>
+
+                    <a href="planner.html" class="btn btn-light">
+
+                        <i data-lucide="sparkles"></i>
+
+                        Plan My Trip
+
+                    </a>
+
+                </div>
+
+
+                <!-- AI Chat Preview -->
+
+                <div class="ai-preview">
+
+                    <div class="preview-header">
+
+                        <i data-lucide="bot"></i>
+
+                        TravelMate Assistant
+
+                    </div>
+
+                    <div class="chat-bubble user-bubble">
+
+                        Plan a 4-day Manali trip for 2 people
+                        within ₹25,000.
+
+                    </div>
+
+                    <div class="chat-bubble bot-bubble">
+
+                        I can help you explore destinations,
+                        estimate your budget and create a
+                        personalized itinerary.
+
+                    </div>
+
+                    <span class="preview-note">
+                        Example conversation
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         Footer Section
+    =============================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <!-- About TravelMate -->
+
+            <div>
+
+                <a href="index.html" class="brand">
+
+                    <i data-lucide="compass"></i>
+
+                    TravelMate<span>AI</span>
+
+                </a>
+
+                <p>
+                    Your intelligent travel planning companion.
+                    Explore more, plan smarter and travel better.
+                </p>
+
+            </div>
+
+
+            <!-- Explore Links -->
+
+            <div>
+
+                <h4>Explore</h4>
+
+                <a href="explore.html">Destinations</a>
+
+                <a href="planner.html">AI Trip Planner</a>
+
+                <a href="chatbot.html">AI Assistant</a>
+
+            </div>
+
+
+            <!-- Travel Services Links -->
+
+            <div>
+
+                <h4>Travel Services</h4>
+
+                <a href="hotels.html">Hotels</a>
+
+                <a href="flights.html">Flights</a>
+
+                <a href="trains.html">Trains</a>
+
+            </div>
+
+
+            <!-- Account Links -->
+
+            <div>
+
+                <h4>My Account</h4>
+
+                <a href="dashboard.html">Dashboard</a>
+
+                <a href="trips.html">My Trips</a>
+
+                <a href="bookings.html">Bookings</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Copyright -->
+
+        <div class="container footer-bottom">
+
+            <p>
+
+                &copy; <span id="currentYear"></span>
+
+                TravelMate AI. All rights reserved.
+
+            </p>
+
+            <p>
+                AI Travel Planning & Booking Assistant
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==============================
+         Floating AI Chatbot Button
+    =============================== -->
+
+    <a href="chatbot.html"
+       class="floating-chat"
+       aria-label="Open AI travel assistant">
+
+        <i data-lucide="message-circle"></i>
+
+    </a>
+
+
+    <!-- JavaScript Files -->
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>
