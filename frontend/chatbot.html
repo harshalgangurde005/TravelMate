@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assistant | TravelMate AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="brand">
+                <i data-lucide="compass"></i>
+                TravelMate<span>AI</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="planner.html">AI Planner</a>
+                <a href="trips.html">My Trips</a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <a href="login.html" class="btn btn-outline">
+                    Log in
+                </a>
+
+            </div>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                <i data-lucide="menu"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="chat-layout">
+
+        <!-- Conversation Sidebar -->
+
+        <aside class="chat-sidebar">
+
+            <button id="newChatButton"
+                    class="btn btn-primary btn-full">
+
+                <i data-lucide="plus"></i>
+
+                New Conversation
+
+            </button>
+
+            <h4>Recent conversations</h4>
+
+            <div id="chatHistory">
+
+                Loading conversations...
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Chat Area -->
+
+        <section class="chat-main">
+
+            <header class="chat-header">
+
+                <div class="chat-avatar">
+                    <i data-lucide="bot"></i>
+                </div>
+
+                <div>
+
+                    <h3>TravelMate AI Assistant</h3>
+
+                    <p>Multi-agent travel planning assistant</p>
+
+                </div>
+
+            </header>
+
+
+            <!-- Messages -->
+
+            <div id="chatMessages"
+                 class="chat-messages"
+                 role="log"
+                 aria-live="polite">
+
+                <div id="chatWelcome" class="chat-welcome">
+
+                    <i data-lucide="sparkles"></i>
+
+                    <h2>Where shall we go next?</h2>
+
+                    <p>
+                        Ask me about destinations, travel budgets,
+                        itineraries and booking options.
+                    </p>
+
+                    <div class="suggestion-grid">
+
+                        <button class="suggestion-button"
+                                data-question="Plan a 4-day trip to Manali for 2 people.">
+
+                            Plan a Manali trip
+
+                        </button>
+
+                        <button class="suggestion-button"
+                                data-question="Compare Goa and Munnar for a vacation.">
+
+                            Compare destinations
+
+                        </button>
+
+                        <button class="suggestion-button"
+                                data-question="Suggest budget-friendly destinations in India.">
+
+                            Budget destinations
+
+                        </button>
+
+                        <button class="suggestion-button"
+                                data-question="Help me find train travel options from Nashik to Mumbai.">
+
+                            Find train options
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Chat Input -->
+
+            <div class="chat-input-area">
+
+                <p id="chatStatus"
+                   class="chat-status"
+                   role="status">
+                </p>
+
+                <form id="chatForm" class="chat-input-form">
+
+                    <textarea id="chatInput"
+                              rows="1"
+                              maxlength="2000"
+                              placeholder="Ask TravelMate AI anything about travel..."
+                              aria-label="Travel question"
+                              required></textarea>
+
+                    <button type="submit"
+                            id="sendButton"
+                            class="btn btn-primary"
+                            aria-label="Send message">
+
+                        <i data-lucide="send"></i>
+
+                    </button>
+
+                </form>
+
+                <small class="chat-disclaimer">
+
+                    AI responses may contain errors.
+                    Verify travel prices and availability.
+                    Demo bookings are not real reservations.
+
+                </small>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chatbot.js"></script>
+
+</body>
+
+</html>

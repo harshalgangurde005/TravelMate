@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Trip Planner | TravelMate AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="brand">
+                <i data-lucide="compass"></i>
+                TravelMate<span>AI</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="planner.html" class="active">AI Planner</a>
+                <a href="trips.html">My Trips</a>
+                <a href="bookings.html">Bookings</a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <a href="login.html" class="btn btn-outline">
+                    Log in
+                </a>
+
+                <a href="register.html" class="btn btn-primary">
+                    Get Started
+                </a>
+
+            </div>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                <i data-lucide="menu"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Planner Header -->
+
+    <section class="planner-hero">
+
+        <div class="container">
+
+            <span class="hero-label">
+                <i data-lucide="sparkles"></i>
+                Intelligent travel planning
+            </span>
+
+            <h1>Your journey begins with AI.</h1>
+
+            <p>
+                Share your travel preferences and let our AI
+                assistant help create your personalized trip.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Planner Form -->
+
+    <main class="container section planner-layout">
+
+        <section class="card">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">TRAVEL PREFERENCES</span>
+                    <h2>Plan your trip</h2>
+                </div>
+
+            </div>
+
+            <form id="plannerForm">
+
+                <div class="planner-form-grid">
+
+                    <div class="form-group">
+
+                        <label for="origin">Starting city</label>
+
+                        <input type="text"
+                               id="origin"
+                               class="form-control"
+                               placeholder="e.g. Nashik"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="destination">Destination</label>
+
+                        <input type="text"
+                               id="destination"
+                               class="form-control"
+                               placeholder="Leave empty for AI suggestions"
+                               maxlength="100">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="startDate">Start date</label>
+
+                        <input type="date"
+                               id="startDate"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="endDate">End date</label>
+
+                        <input type="date"
+                               id="endDate"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="travelers">Travelers</label>
+
+                        <input type="number"
+                               id="travelers"
+                               class="form-control"
+                               min="1"
+                               max="20"
+                               value="2"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="budget">
+                            Total trip budget (₹)
+                        </label>
+
+                        <input type="number"
+                               id="budget"
+                               class="form-control"
+                               min="1"
+                               placeholder="25000"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="travelMode">
+                            Preferred transport
+                        </label>
+
+                        <select id="travelMode" class="form-control">
+
+                            <option value="Any">Any transport</option>
+                            <option value="Train">Train</option>
+                            <option value="Flight">Flight</option>
+                            <option value="Bus">Bus</option>
+                            <option value="Car">Car</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Interests -->
+
+                <div class="form-group">
+
+                    <label>Travel interests</label>
+
+                    <div class="interest-grid">
+
+                        <label class="interest-option">
+                            <input type="checkbox"
+                                   name="interests"
+                                   value="Nature">
+                            Nature
+                        </label>
+
+                        <label class="interest-option">
+                            <input type="checkbox"
+                                   name="interests"
+                                   value="Adventure">
+                            Adventure
+                        </label>
+
+                        <label class="interest-option">
+                            <input type="checkbox"
+                                   name="interests"
+                                   value="Beach">
+                            Beach
+                        </label>
+
+                        <label class="interest-option">
+                            <input type="checkbox"
+                                   name="interests"
+                                   value="Heritage">
+                            Heritage
+                        </label>
+
+                        <label class="interest-option">
+                            <input type="checkbox"
+                                   name="interests"
+                                   value="Food">
+                            Food
+                        </label>
+
+                        <label class="interest-option">
+                            <input type="checkbox"
+                                   name="interests"
+                                   value="Relaxation">
+                            Relaxation
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="preferences">
+                        Additional preferences
+                    </label>
+
+                    <textarea id="preferences"
+                              class="form-control"
+                              rows="4"
+                              maxlength="500"
+                              placeholder="Tell us anything else about your trip..."></textarea>
+
+                </div>
+
+                <button type="submit"
+                        id="generateButton"
+                        class="btn btn-primary btn-full">
+
+                    <i data-lucide="sparkles"></i>
+
+                    Generate AI Travel Plan
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- AI Result -->
+
+        <section class="card planner-result">
+
+            <span class="eyebrow">YOUR PERSONALIZED JOURNEY</span>
+
+            <h2>AI Travel Plan</h2>
+
+            <div id="plannerStatus"
+                 class="status-message"
+                 role="status">
+
+                Complete your travel preferences to generate a plan.
+
+            </div>
+
+            <div id="plannerAgents" class="agent-list"></div>
+
+            <div id="plannerResponse"
+                 class="ai-response">
+            </div>
+
+            <div id="plannerActions" hidden>
+
+                <a id="continueChat"
+                   href="chatbot.html"
+                   class="btn btn-primary btn-full">
+
+                    Continue with AI Assistant
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/planner.js"></script>
+
+</body>
+
+</html>

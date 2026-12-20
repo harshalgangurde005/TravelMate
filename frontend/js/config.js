@@ -10,7 +10,7 @@ const CONFIG = {
 
     CURRENCY: "INR",
 
-    REQUEST_TIMEOUT: 60000
+    REQUEST_TIMEOUT: 180000
 
 };
 

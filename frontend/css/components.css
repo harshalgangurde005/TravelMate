@@ -352,3 +352,756 @@ button:focus-visible {
     }
 
 }
+
+
+/* ==============================
+   Destination Exploration
+============================== */
+
+.explore-hero {
+
+    padding: 95px 0;
+
+    color: var(--white);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 34, 26, 0.85),
+            rgba(8, 34, 26, 0.30)
+        ),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=85");
+
+    background-color: var(--primary-dark);
+    background-position: center;
+    background-size: cover;
+
+}
+
+.explore-hero h1 {
+    font-size: clamp(36px, 5vw, 65px);
+    margin: 20px 0;
+}
+
+.explore-hero p {
+    max-width: 650px;
+    color: #e1ebe5;
+}
+
+
+/* Search Filters */
+
+.filter-panel {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.3fr auto auto;
+    align-items: end;
+    gap: 15px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 45px;
+    box-shadow: var(--shadow);
+}
+
+.filter-panel .form-group {
+    margin-bottom: 0;
+}
+
+.filter-panel .btn {
+    min-height: 49px;
+}
+
+
+/* Destination Cards */
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.explore-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    transition: 0.25s;
+}
+
+.explore-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.explore-card-image {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+    background: var(--primary-light);
+}
+
+.explore-card-image img {
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.explore-card:hover img {
+    transform: scale(1.04);
+}
+
+.explore-card-body {
+    padding: 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.explore-card-body h3 {
+    font-size: 24px;
+    margin-bottom: 7px;
+}
+
+.location-text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.location-text svg {
+    width: 16px;
+    height: 16px;
+}
+
+.card-description {
+    margin: 15px 0;
+    font-size: 14px;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.explore-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+}
+
+.explore-card-bottom small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.explore-card-bottom strong {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.status-message {
+    padding: 30px;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+}
+
+
+/* Destination Details */
+
+.destination-detail-hero {
+    height: 440px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    background: var(--primary-dark);
+}
+
+.destination-detail-hero img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.destination-detail-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.75)
+    );
+}
+
+.detail-hero-content {
+    position: absolute;
+    bottom: 35px;
+    left: 35px;
+    color: var(--white);
+    z-index: 2;
+}
+
+.detail-hero-content h1 {
+    font-size: clamp(42px, 6vw, 72px);
+}
+
+.destination-overview {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 35px;
+    margin-top: 35px;
+}
+
+.destination-overview h2 {
+    margin: 10px 0 18px;
+}
+
+.destination-overview p {
+    color: var(--muted);
+}
+
+.destination-facts h3 {
+    margin-bottom: 20px;
+}
+
+.destination-facts p {
+    margin-bottom: 15px;
+}
+
+.destination-facts .btn {
+    margin-top: 12px;
+}
+
+.place-image-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--primary);
+}
+
+.place-image-placeholder svg {
+    width: 36px;
+    height: 36px;
+}
+
+.place-button {
+    margin-top: auto;
+}
+
+
+/* Interactive Map */
+
+#destinationMap {
+    width: 100%;
+    height: 480px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    z-index: 1;
+}
+
+.map-popup-button {
+    border: none;
+    background: var(--primary);
+    color: var(--white);
+    padding: 7px 12px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+
+/* Place Details Dialog */
+
+.place-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(650px, 92%);
+    max-height: 85vh;
+    overflow-y: auto;
+    border: none;
+    border-radius: 18px;
+    background: var(--white);
+    color: var(--text);
+}
+
+.place-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.dialog-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    z-index: 3;
+}
+
+.dialog-image {
+    height: 280px;
+    object-fit: cover;
+}
+
+.dialog-content {
+    padding: 35px;
+}
+
+.dialog-content h2 {
+    margin-bottom: 20px;
+    padding-right: 20px;
+}
+
+.dialog-content p {
+    margin-bottom: 15px;
+    color: var(--muted);
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+
+    .filter-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .explore-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .destination-overview {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .explore-hero {
+        padding: 60px 0;
+    }
+
+    .filter-panel {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .explore-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-detail-hero {
+        height: 300px;
+    }
+
+    .detail-hero-content {
+        left: 20px;
+        bottom: 20px;
+    }
+
+    #destinationMap {
+        height: 350px;
+    }
+
+    .dialog-content {
+        padding: 24px;
+    }
+
+}
+
+
+/* ==============================
+   AI Trip Planner
+============================== */
+
+.planner-hero {
+    padding: 85px 0;
+    color: var(--white);
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 34, 26, 0.88),
+            rgba(8, 34, 26, 0.30)
+        ),
+        url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=85");
+    background-color: var(--primary-dark);
+    background-size: cover;
+    background-position: center;
+}
+
+.planner-hero h1 {
+    font-size: clamp(36px, 5vw, 65px);
+    margin: 20px 0;
+}
+
+.planner-hero p {
+    max-width: 650px;
+    color: #e1ebe5;
+}
+
+.planner-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 25px;
+}
+
+.planner-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+}
+
+.interest-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.interest-option {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.interest-option input {
+    accent-color: var(--primary);
+}
+
+.planner-result h2 {
+    margin: 10px 0 25px;
+}
+
+.planner-result .status-message {
+    margin-bottom: 20px;
+}
+
+.ai-response {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.agent-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.agent-chip {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+#plannerActions {
+    margin-top: 25px;
+}
+
+
+/* ==============================
+   AI Chatbot
+============================== */
+
+.chat-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    height: calc(100dvh - 78px);
+}
+
+.chat-sidebar {
+    padding: 22px;
+    background: #edf2ee;
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+}
+
+.chat-sidebar h4 {
+    margin: 25px 0 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.history-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.history-button {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--text);
+    border-radius: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+.history-button:hover {
+    background: var(--primary-light);
+}
+
+.history-delete {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 8px;
+}
+
+.history-delete svg {
+    width: 16px;
+    height: 16px;
+}
+
+.history-delete:hover {
+    color: #b91c1c;
+}
+
+.chat-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    background: var(--white);
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.chat-avatar {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.chat-header h3 {
+    font-size: 17px;
+}
+
+.chat-header p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 30px max(20px, 8%);
+}
+
+.chat-welcome {
+    max-width: 700px;
+    margin: 45px auto;
+    text-align: center;
+}
+
+.chat-welcome > svg {
+    width: 50px;
+    height: 50px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.chat-welcome h2 {
+    margin-bottom: 15px;
+}
+
+.chat-welcome p {
+    color: var(--muted);
+}
+
+.suggestion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.suggestion-button {
+    padding: 18px;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--primary);
+    border-radius: 12px;
+    text-align: left;
+}
+
+.suggestion-button:hover {
+    background: var(--primary-light);
+}
+
+.chat-message {
+    width: fit-content;
+    max-width: 90%;
+    margin-bottom: 22px;
+    padding: 18px;
+    border-radius: 15px;
+}
+
+.chat-message strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.chat-user {
+    background: var(--primary);
+    color: var(--white);
+    margin-left: auto;
+}
+
+.chat-assistant {
+    background: var(--primary-light);
+    color: var(--text);
+    margin-right: auto;
+}
+
+.chat-message-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.chat-agent-info {
+    display: block;
+    margin-top: 12px;
+    color: var(--primary);
+    font-size: 11px;
+}
+
+.chat-input-area {
+    padding: 15px max(20px, 8%);
+    border-top: 1px solid var(--border);
+}
+
+.chat-input-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+}
+
+.chat-input-form textarea {
+    flex: 1;
+    min-width: 0;
+    resize: vertical;
+    max-height: 150px;
+    border: none;
+    padding: 10px;
+    outline: none;
+    background: transparent;
+}
+
+.chat-status {
+    color: var(--primary);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.chat-disclaimer {
+    display: block;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+
+/* Responsive Planner and Chat */
+
+@media (max-width: 900px) {
+
+    .planner-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .planner-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .chat-sidebar {
+        max-height: 180px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .chat-main {
+        height: 75dvh;
+    }
+
+    .chat-messages {
+        padding: 20px 15px;
+    }
+
+    .suggestion-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-message {
+        max-width: 95%;
+    }
+
+}
